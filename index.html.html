@@ -1,0 +1,4616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSc Nursing Licensure — MCQ Practice Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  /* ==========================================================
+     DESIGN TOKENS
+     ========================================================== */
+  :root{
+    --bg: #F6F4EE;
+    --bg-alt: #EFEAE0;
+    --card: #FCFBF8;
+    --ink: #1D2B32;
+    --ink-soft: #5B6B70;
+    --line: #DCD5C5;
+    --teal: #2A6F77;
+    --teal-deep: #1E5158;
+    --teal-tint: #E4EFEE;
+    --coral: #C85A40;
+    --coral-tint: #F7E8E2;
+    --gold: #B9863B;
+    --shadow: 0 1px 2px rgba(29,43,50,0.06);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--teal); color:#fff; }
+
+  h1,h2,h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+
+  a{ color: var(--teal-deep); }
+
+  button{ font-family: inherit; cursor:pointer; }
+
+  /* ==========================================================
+     LAYOUT
+     ========================================================== */
+  .app{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  header.top{
+    padding: 36px 0 18px;
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-eyebrow{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--teal-deep);
+    margin: 0 0 6px;
+  }
+
+  header.top h1{ font-size: 28px; }
+
+  .top-right{
+    display:flex; align-items:center; gap:18px;
+  }
+
+  .stat{
+    text-align:right;
+  }
+  .stat .num{ font-size: 20px; font-family:'IBM Plex Mono'; }
+  .stat .lbl{ font-size: 11px; color: var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; }
+
+  /* --- vitals / ECG progress line (signature element) --- */
+  .vitals{
+    width:100%;
+    height:44px;
+    margin-top: 4px;
+  }
+  .vitals path{
+    fill:none;
+    stroke: var(--teal);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .vitals .track{ stroke: var(--line); }
+  .vitals .fill{
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset .5s ease;
+  }
+
+  /* ==========================================================
+     SETUP SCREEN
+     ========================================================== */
+  .setup{
+    padding-top: 40px;
+  }
+  .setup p.lede{
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height:1.6;
+    max-width: 56ch;
+  }
+
+  .mode-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .mode-card{
+    text-align:left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+    transition: border-color .15s ease;
+  }
+  .mode-card.active{
+    border-color: var(--teal);
+    box-shadow: inset 0 0 0 1px var(--teal);
+  }
+  .mode-card .tag{
+    font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color: var(--teal-deep); margin-bottom:6px; display:block;
+  }
+  .mode-card h3{ font-size:17px; margin-bottom:6px;}
+  .mode-card p{ font-size:13px; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  .start-btn{
+    background: var(--teal-deep);
+    color: #fff;
+    border:none;
+    border-radius: 8px;
+    padding: 14px 26px;
+    font-size: 15px;
+    font-weight:500;
+    letter-spacing: 0.01em;
+  }
+  .start-btn:hover{ background: var(--teal); }
+
+  .setup-meta{
+    margin-top:26px;
+    font-size:13px;
+    color: var(--ink-soft);
+    display:flex; gap:22px; flex-wrap:wrap;
+  }
+  .setup-meta b{ color:var(--ink); font-weight:500; }
+
+  /* ==========================================================
+     QUESTION CARD
+     ========================================================== */
+  main.exam{ padding-top: 30px; }
+
+  .q-meta{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom: 14px;
+  }
+  .q-count{ font-size:12px; color:var(--teal-deep); }
+  .q-topic{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    background: var(--teal-tint);
+    color: var(--teal-deep);
+    padding: 4px 9px;
+    border-radius: 100px;
+  }
+
+  .q-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 30px 30px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .q-text{
+    font-size: 20px;
+    line-height:1.45;
+    margin-bottom: 22px;
+  }
+
+  .options{ display:flex; flex-direction:column; gap:10px; }
+
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: #fff;
+    text-align:left;
+    font-size: 15px;
+    line-height:1.5;
+    color: var(--ink);
+  }
+  .option:hover{ border-color: var(--teal); }
+  .option .letter{
+    flex: 0 0 auto;
+    width: 26px; height:26px;
+    border-radius:50%;
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono';
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .option.selected{ border-color: var(--teal); background: var(--teal-tint); }
+  .option.selected .letter{ background: var(--teal); border-color: var(--teal); color:#fff; }
+
+  .option.correct{ border-color: var(--teal); background: var(--teal-tint); }
+  .option.correct .letter{ background: var(--teal); border-color: var(--teal); color:#fff; }
+  .option.incorrect{ border-color: var(--coral); background: var(--coral-tint); }
+  .option.incorrect .letter{ background: var(--coral); border-color: var(--coral); color:#fff; }
+  .option[disabled]{ cursor: default; }
+
+  .explain{
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--teal);
+    padding: 4px 0 4px 14px;
+    display:none;
+  }
+  .explain.show{ display:block; }
+
+  .nav-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top: 22px;
+  }
+  .nav-btn{
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .nav-btn:hover{ border-color: var(--teal); }
+  .nav-btn.primary{
+    background: var(--teal-deep);
+    border-color: var(--teal-deep);
+    color:#fff;
+  }
+  .nav-btn.primary:hover{ background: var(--teal); }
+  .nav-btn:disabled{ opacity:.35; cursor:default; }
+
+  .dots{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:20px; }
+  .dot{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--line);
+    border: none; padding:0;
+  }
+  .dot.answered{ background: var(--teal); }
+  .dot.current{ outline: 2px solid var(--gold); outline-offset:2px; }
+
+  /* ==========================================================
+     RESULTS
+     ========================================================== */
+  .results-head{
+    text-align:center;
+    padding: 30px 0 10px;
+  }
+  .score-ring{
+    width:150px; height:150px;
+    margin: 0 auto 18px;
+    position:relative;
+  }
+  .score-ring .big{
+    font-family:'IBM Plex Mono';
+    font-size: 30px;
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column;
+  }
+  .score-ring .big small{ font-size:12px; color:var(--ink-soft); font-family:'IBM Plex Sans'; margin-top:2px;}
+
+  .verdict{
+    display:inline-block;
+    font-size:12px; text-transform:uppercase; letter-spacing:.08em;
+    padding: 5px 14px; border-radius:100px;
+    margin-top: 6px;
+  }
+  .verdict.pass{ background: var(--teal-tint); color:var(--teal-deep); }
+  .verdict.fail{ background: var(--coral-tint); color: var(--coral); }
+
+  .review-list{ margin-top: 34px; display:flex; flex-direction:column; gap:14px; }
+  .review-item{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .review-item.correct{ border-left-color: var(--teal); }
+  .review-item.incorrect{ border-left-color: var(--coral); }
+  .review-item .rq{ font-size:15px; margin-bottom:10px; line-height:1.5;}
+  .review-item .ra{ font-size: 13px; margin: 3px 0; }
+  .review-item .ra.your.wrong{ color: var(--coral); }
+  .review-item .ra.correct-answer{ color: var(--teal-deep); }
+  .review-item .rex{ font-size:13px; color:var(--ink-soft); margin-top:8px; line-height:1.55; }
+
+  .restart-row{ text-align:center; margin-top:36px; }
+
+  .hidden{ display:none !important; }
+
+  footer.note{
+    margin-top: 60px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align:center;
+    line-height:1.6;
+  }
+
+  @media (max-width: 560px){
+    .mode-grid{ grid-template-columns: 1fr; }
+    .q-card{ padding: 22px 18px 18px; }
+    .q-text{ font-size:18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="top">
+    <div>
+      <p class="brand-eyebrow">BSc Nursing &middot; Licensure Preparation</p>
+      <h1>MCQ Practice Examination</h1>
+    </div>
+    <div class="top-right">
+      <div class="stat">
+        <div class="num mono" id="headerTimer">00:00</div>
+        <div class="lbl">Elapsed</div>
+      </div>
+      <div class="stat">
+        <div class="num mono" id="headerScore">0/0</div>
+        <div class="lbl">Answered</div>
+      </div>
+    </div>
+  </header>
+
+  <svg class="vitals" viewBox="0 0 700 44" preserveAspectRatio="none" aria-hidden="true">
+    <path class="track" d="M0,22 L120,22 L132,6 L146,38 L160,22 L700,22"></path>
+    <path class="fill" id="vitalsFill" d="M0,22 L120,22 L132,6 L146,38 L160,22 L700,22"></path>
+  </svg>
+
+  <!-- ============================================================
+       SETUP SCREEN
+       ============================================================ -->
+  <section class="setup" id="setupScreen">
+    <p class="lede">A self-contained practice set covering anatomy &amp; physiology, fundamentals of nursing, pharmacology, medical-surgical, maternal &amp; child health, community health, and psychiatric nursing. Choose how you'd like to attempt it.</p>
+
+    <div class="mode-grid">
+      <button class="mode-card active" data-mode="practice" onclick="selectMode('practice')">
+        <span class="tag">Practice mode</span>
+        <h3>Instant feedback</h3>
+        <p>See whether each answer is correct right after you choose it, with a short explanation.</p>
+      </button>
+      <button class="mode-card" data-mode="exam" onclick="selectMode('exam')">
+        <span class="tag">Exam mode</span>
+        <h3>Timed review at the end</h3>
+        <p>Answer all questions first. Your score and a full answer review appear only after you submit.</p>
+      </button>
+    </div>
+
+    <button class="start-btn" onclick="startExam()">Start exam →</button>
+
+    <div class="setup-meta">
+      <div><b id="metaCount">0</b> questions</div>
+      <div>Passing score <b>75%</b></div>
+      <div>No time limit — the clock is for your own reference</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXAM SCREEN
+       ============================================================ -->
+  <main class="exam hidden" id="examScreen">
+    <div class="q-meta">
+      <span class="q-count mono" id="qCount">Question 1 / 20</span>
+      <span class="q-topic" id="qTopic">Topic</span>
+    </div>
+
+    <div class="q-card">
+      <p class="q-text" id="qText">Question text</p>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" onclick="goPrev()">← Previous</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="goNext()">Next →</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </main>
+
+  <!-- ============================================================
+       RESULTS SCREEN
+       ============================================================ -->
+  <section class="hidden" id="resultsScreen">
+    <div class="results-head">
+      <div class="score-ring">
+        <svg viewBox="0 0 150 150" width="150" height="150">
+          <circle cx="75" cy="75" r="66" fill="none" stroke="var(--line)" stroke-width="10"/>
+          <circle id="scoreArc" cx="75" cy="75" r="66" fill="none" stroke="var(--teal)" stroke-width="10"
+                  stroke-linecap="round" transform="rotate(-90 75 75)"
+                  stroke-dasharray="415" stroke-dashoffset="415"/>
+        </svg>
+        <div class="big mono"><span id="scorePct">0%</span><small id="scoreFrac">0 / 0 correct</small></div>
+      </div>
+      <div class="verdict" id="verdict">—</div>
+      <h2 style="margin-top:16px; font-size:22px;">Answer review</h2>
+    </div>
+
+    <div class="review-list" id="reviewList"></div>
+
+    <div class="restart-row">
+      <button class="start-btn" onclick="restartExam()">Retake exam</button>
+    </div>
+  </section>
+
+  <footer class="note">
+    Educational practice tool only — not affiliated with any licensing board.<br>
+    Built for self-study. Verify clinical content against your current syllabus and official references.
+  </footer>
+
+</div>
+
+<script>
+
+/* ================================================================
+   ✏️  EDIT YOUR QUESTIONS HERE  ✏️
+   ================================================================
+   To add, remove, or replace questions, edit the QUESTIONS array
+   below. Each question is one object in this shape:
+
+   {
+     topic: "Short topic label, e.g. 'Pharmacology'",
+     question: "The full question text.",
+     options: [
+       "Option A text",
+       "Option B text",
+       "Option C text",
+       "Option D text"
+     ],
+     correct: 0,   // index (0 = A, 1 = B, 2 = C, 3 = D) of the correct option
+     explanation: "Optional short explanation shown after answering. Leave as '' if you don't want one."
+   }
+
+   - You can have any number of questions (2 or 200 — the app adapts).
+   - You can have 2, 3, 4, or more options per question.
+   - Order of questions in the array = order shown in the exam.
+   - Just replace the whole QUESTIONS array with your own content
+     and reload the page — nothing else in the file needs to change.
+   ================================================================ */
+
+const QUESTIONS = [
+  {
+    topic: "Anatomy & Physiology",
+    question: "Which chamber of the heart pumps oxygenated blood into the systemic circulation?",
+    options: ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"],
+    correct: 3,
+    explanation: "The left ventricle has the thickest myocardial wall and generates the pressure needed to push oxygenated blood through the aorta into systemic circulation."
+  },
+  {
+    topic: "Fundamentals of Nursing",
+    question: "A nurse is preparing to insert an indwelling urinary catheter. Which principle is most important during the procedure?",
+    options: [
+      "Maintaining a clean technique to save time",
+      "Maintaining strict aseptic (sterile) technique throughout",
+      "Wearing clean gloves only, since the urethra is not sterile",
+      "Inserting the catheter quickly to reduce patient discomfort"
+    ],
+    correct: 1,
+    explanation: "Catheter insertion is an invasive procedure into a normally sterile body cavity, so strict sterile technique is required to prevent catheter-associated urinary tract infection (CAUTI)."
+  },
+  {
+    topic: "Pharmacology",
+    question: "Before administering digoxin, the nurse should prioritize checking which assessment?",
+    options: ["Blood pressure", "Apical pulse for one full minute", "Respiratory rate", "Capillary refill time"],
+    correct: 1,
+    explanation: "Digoxin can cause bradycardia and toxicity; the apical pulse is checked for a full minute, and the dose is generally withheld if the rate is below 60 beats per minute."
+  },
+  {
+    topic: "Medical-Surgical Nursing",
+    question: "A client with a diagnosis of diabetic ketoacidosis (DKA) is most likely to present with which finding?",
+    options: [
+      "Kussmaul respirations and fruity breath odor",
+      "Cheyne-Stokes respirations and cool clammy skin",
+      "Bradycardia and hypertension",
+      "Pinpoint pupils and shallow respirations"
+    ],
+    correct: 0,
+    explanation: "In DKA, the body attempts to compensate for metabolic acidosis with deep, rapid Kussmaul respirations, and ketones produce a characteristic fruity breath odor."
+  },
+  {
+    topic: "Maternal & Child Health",
+    question: "During the first stage of labor, which finding indicates the client has moved from the latent to the active phase?",
+    options: [
+      "Cervical dilation of 6 cm with regular contractions",
+      "Cervical dilation of 1 cm with irregular contractions",
+      "Complete cervical dilation of 10 cm",
+      "Rupture of membranes only"
+    ],
+    correct: 0,
+    explanation: "The active phase of the first stage of labor is generally defined as beginning around 6 cm of cervical dilation, with contractions becoming more frequent, longer, and stronger."
+  },
+  {
+    topic: "Pediatric Nursing",
+    question: "Which developmental milestone would the nurse expect in a healthy 6-month-old infant?",
+    options: [
+      "Walking independently",
+      "Sitting with support and rolling both ways",
+      "Speaking in two-word sentences",
+      "Riding a tricycle"
+    ],
+    correct: 1,
+    explanation: "By 6 months, infants typically can roll in both directions and sit with support; independent walking and tricycle riding occur much later in the toddler/preschool years."
+  },
+  {
+    topic: "Community Health Nursing",
+    question: "The primary goal of a community health nurse conducting a home visit for tuberculosis follow-up is to:",
+    options: [
+      "Administer the client's daily antitubercular medication only",
+      "Assess treatment adherence and monitor for adverse drug effects",
+      "Replace the client's need for follow-up sputum testing",
+      "Isolate the client permanently from family members"
+    ],
+    correct: 1,
+    explanation: "Directly observed therapy and home follow-up focus on assessing adherence, screening for side effects such as hepatotoxicity, and reinforcing education to prevent drug resistance."
+  },
+  {
+    topic: "Psychiatric Nursing",
+    question: "A client with generalized anxiety disorder is prescribed a benzodiazepine. Which instruction is most important for the nurse to include?",
+    options: [
+      "Take the medication with grapefruit juice for better absorption",
+      "Avoid alcohol because it increases central nervous system depression",
+      "The medication is intended for long-term daily use with no risk of dependence",
+      "Stop the medication abruptly once symptoms improve"
+    ],
+    correct: 1,
+    explanation: "Benzodiazepines are CNS depressants; combining them with alcohol increases the risk of severe sedation and respiratory depression. They also carry a risk of dependence and should never be stopped abruptly."
+  },
+  {
+    topic: "Fundamentals of Nursing",
+    question: "Which of the following best describes the correct order of Maslow's hierarchy of needs, from most basic to highest?",
+    options: [
+      "Self-actualization, esteem, love/belonging, safety, physiological",
+      "Physiological, safety, love/belonging, esteem, self-actualization",
+      "Safety, physiological, esteem, self-actualization, love/belonging",
+      "Love/belonging, physiological, safety, esteem, self-actualization"
+    ],
+    correct: 1,
+    explanation: "Maslow's hierarchy moves from the most basic physiological needs, through safety, love/belonging, and esteem, up to self-actualization — used in nursing to prioritize care."
+  },
+  {
+    topic: "Anatomy & Physiology",
+    question: "Which cranial nerve is primarily responsible for the sense of smell?",
+    options: ["Cranial nerve I (Olfactory)", "Cranial nerve II (Optic)", "Cranial nerve VII (Facial)", "Cranial nerve X (Vagus)"],
+    correct: 0,
+    explanation: "The olfactory nerve (CN I) carries sensory information for smell from the nasal mucosa to the olfactory bulb."
+  },
+  {
+    topic: "Pharmacology",
+    question: "A client receiving intravenous heparin therapy should have which laboratory value monitored regularly?",
+    options: ["Prothrombin time (PT) and INR", "Activated partial thromboplastin time (aPTT)", "Fasting blood glucose", "Serum creatinine"],
+    correct: 1,
+    explanation: "aPTT is used to monitor the therapeutic effect of unfractionated heparin, while PT/INR is used to monitor warfarin therapy."
+  },
+  {
+    topic: "Medical-Surgical Nursing",
+    question: "A client returns from surgery with a chest tube connected to a water-seal drainage system. Continuous bubbling in the water-seal chamber most likely indicates:",
+    options: [
+      "Normal fluctuation with respiration",
+      "The lung has fully re-expanded",
+      "An air leak in the drainage system",
+      "The tube is obstructed"
+    ],
+    correct: 2,
+    explanation: "Continuous bubbling in the water-seal chamber (rather than intermittent bubbling with respiration) suggests an air leak somewhere in the chest tube system that needs to be identified and corrected."
+  },
+  {
+    topic: "Maternal & Child Health",
+    question: "Immediately after birth, which nursing action takes priority for a healthy full-term newborn?",
+    options: [
+      "Weighing the newborn",
+      "Ensuring a patent airway and drying to prevent heat loss",
+      "Administering the first bath",
+      "Applying eye prophylaxis"
+    ],
+    correct: 1,
+    explanation: "The immediate priority after birth is establishing and maintaining a patent airway and preventing heat loss through drying and skin-to-skin contact; other measures follow once the newborn is stable."
+  },
+  {
+    topic: "Pediatric Nursing",
+    question: "Which finding would the nurse expect to be a normal characteristic of an infant's fontanels?",
+    options: [
+      "A bulging, tense anterior fontanel at rest",
+      "A soft, flat anterior fontanel that closes by 12-18 months",
+      "A sunken posterior fontanel that remains open for life",
+      "Fontanels that pulsate visibly and indicate raised intracranial pressure"
+    ],
+    correct: 1,
+    explanation: "The anterior fontanel is normally soft and flat, closing between 12 and 18 months of age; bulging can indicate increased intracranial pressure and requires further assessment."
+  },
+  {
+    topic: "Community Health Nursing",
+    question: "In the epidemiological triangle model, which element represents the 'agent'?",
+    options: [
+      "The organism or factor that causes disease",
+      "The susceptible individual affected by disease",
+      "The environmental conditions that support transmission",
+      "The healthcare system that treats the disease"
+    ],
+    correct: 0,
+    explanation: "The epidemiological triangle consists of agent (the causative organism/factor), host (the susceptible person), and environment (external conditions influencing exposure and transmission)."
+  },
+  {
+    topic: "Psychiatric Nursing",
+    question: "A client with major depressive disorder states, 'Nothing matters anymore, everyone would be better off without me.' What is the nurse's priority action?",
+    options: [
+      "Change the subject to something more positive",
+      "Directly assess the client for suicidal ideation and a specific plan",
+      "Document the statement and reassess in 24 hours",
+      "Reassure the client that everything will be fine"
+    ],
+    correct: 1,
+    explanation: "Statements suggesting hopelessness or worthlessness require a direct, immediate assessment for suicidal ideation, intent, and plan — this is a priority safety concern, not something to defer."
+  },
+  {
+    topic: "Fundamentals of Nursing",
+    question: "Which of the following is an example of a nursing intervention that falls under the 'implementation' phase of the nursing process?",
+    options: [
+      "Formulating a nursing diagnosis",
+      "Setting expected outcomes",
+      "Administering a prescribed medication",
+      "Evaluating whether goals were met"
+    ],
+    correct: 2,
+    explanation: "The nursing process consists of assessment, diagnosis, planning, implementation, and evaluation. Carrying out an intervention such as administering medication belongs to the implementation phase."
+  },
+  {
+    topic: "Anatomy & Physiology",
+    question: "Which hormone, secreted by the pancreas, lowers blood glucose levels by promoting cellular uptake of glucose?",
+    options: ["Glucagon", "Insulin", "Cortisol", "Somatostatin"],
+    correct: 1,
+    explanation: "Insulin, produced by the beta cells of the islets of Langerhans, lowers blood glucose by facilitating glucose uptake into cells; glucagon has the opposite, glucose-raising effect."
+  },
+  {
+    topic: "Medical-Surgical Nursing",
+    question: "A client with chronic kidney disease has a serum potassium level of 6.8 mEq/L. Which finding would the nurse monitor for as the priority concern?",
+    options: [
+      "Peaked T waves and cardiac dysrhythmias on ECG",
+      "Bounding peripheral pulses",
+      "Decreased respiratory rate",
+      "Hypoactive bowel sounds only"
+    ],
+    correct: 0,
+    explanation: "Severe hyperkalemia is a medical emergency because it can cause life-threatening cardiac dysrhythmias, classically preceded by peaked T waves on ECG."
+  },
+  {
+    topic: "Pharmacology",
+    question: "A client is started on an ACE inhibitor for hypertension. Which side effect should the nurse specifically educate the client to report?",
+    options: ["A persistent dry cough", "Weight gain of 5 kg in one week", "Increased appetite", "Improved sleep quality"],
+    correct: 0,
+    explanation: "ACE inhibitors are associated with a persistent dry cough due to increased bradykinin levels; this is a common reason clients are switched to an ARB instead."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Which chamber of the heart receives oxygenated blood from the lungs?",
+    "options": ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"],
+    "correct": 2,
+    "explanation": "The left atrium receives oxygenated blood from the pulmonary veins before it passes to the left ventricle."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Which of the following is the functional unit of the kidney responsible for urine formation?",
+    "options": ["Nephron", "Glomerulus", "Renal pelvis", "Ureter"],
+    "correct": 0,
+    "explanation": "The nephron is the structural and functional unit of the kidney. Each kidney contains about one million nephrons."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "A nurse is performing hand hygiene before patient care. Which method is most appropriate when hands are not visibly soiled?",
+    "options": ["Soap and water for 40 seconds", "Alcohol-based hand rub for 20-30 seconds", "Only water rinsing", "Betadine scrub for 2 minutes"],
+    "correct": 1,
+    "explanation": "Alcohol-based hand rub is the preferred method when hands are not visibly soiled as per standard infection control guidelines."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which position is most appropriate for a patient with difficulty breathing?",
+    "options": ["Supine position", "Fowler's position", "Prone position", "Trendelenburg position"],
+    "correct": 1,
+    "explanation": "Fowler's (semi-upright) position facilitates lung expansion and eases breathing."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "According to Erik Erikson's theory, the developmental task of adolescence is:",
+    "options": ["Trust vs Mistrust", "Identity vs Role Confusion", "Intimacy vs Isolation", "Generativity vs Stagnation"],
+    "correct": 1,
+    "explanation": "Identity vs Role Confusion is the psychosocial crisis of adolescence (12-18 years)."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which of the following is a Gram-negative bacterium responsible for cholera?",
+    "options": ["Staphylococcus aureus", "Vibrio cholerae", "Streptococcus pneumoniae", "Clostridium tetani"],
+    "correct": 1,
+    "explanation": "Vibrio cholerae is a Gram-negative comma-shaped bacterium that causes cholera."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The first step of the Nursing Process is:",
+    "options": ["Planning", "Assessment", "Implementation", "Evaluation"],
+    "correct": 1,
+    "explanation": "Assessment is the first step, involving systematic collection of patient data."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Which hormone is responsible for regulating blood calcium levels?",
+    "options": ["Insulin", "Parathyroid hormone (PTH)", "Glucagon", "Cortisol"],
+    "correct": 1,
+    "explanation": "Parathyroid hormone increases blood calcium by stimulating bone resorption and renal reabsorption."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of snake bite, the immediate nursing action should be:",
+    "options": ["Apply tourniquet tightly", "Make the patient walk", "Immobilize the limb and reassure the patient", "Give painkiller immediately"],
+    "correct": 2,
+    "explanation": "Immobilization slows venom spread. Tourniquet is contraindicated in most cases."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "Kussmaul breathing is characteristically seen in:",
+    "options": ["Hypoglycemia", "Diabetic Ketoacidosis (DKA)", "Pneumonia", "Heart failure"],
+    "correct": 1,
+    "explanation": "Kussmaul respiration (deep, rapid breathing) is a compensatory mechanism for metabolic acidosis in DKA."
+  },
+  {
+    "topic": "Communication in Nursing",
+    "question": "Which of the following is an example of therapeutic communication?",
+    "options": ["'Don't worry, everything will be fine'", "'Why did you do that?'", "'You seem worried about the procedure. Can you tell me more?'", "'You shouldn't feel that way'"],
+    "correct": 2,
+    "explanation": "Open-ended, empathetic responses that encourage expression are therapeutic."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Culture is best defined as:",
+    "options": ["Genetic makeup of a person", "Shared beliefs, values, and practices of a group", "Individual personality traits", "Economic status of the community"],
+    "correct": 1,
+    "explanation": "Culture refers to the learned patterns of behavior, beliefs, and values shared by a group."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal adult body temperature range is:",
+    "options": ["35-36°C", "36.5-37.5°C", "38-39°C", "34-35°C"],
+    "correct": 1,
+    "explanation": "Normal oral temperature range is approximately 36.5–37.5°C."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which method is used for sterilization of surgical instruments?",
+    "options": ["Boiling for 10 minutes", "Autoclaving", "Washing with soap", "Alcohol swab"],
+    "correct": 1,
+    "explanation": "Autoclaving (steam under pressure) is the standard method for sterilizing heat-resistant surgical instruments."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Maslow's hierarchy of needs places the highest priority on:",
+    "options": ["Self-actualization", "Esteem needs", "Physiological needs", "Love and belonging"],
+    "correct": 2,
+    "explanation": "Physiological needs (air, water, food, etc.) form the base and must be met first."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest artery in the human body is:",
+    "options": ["Pulmonary artery", "Aorta", "Coronary artery", "Brachial artery"],
+    "correct": 1,
+    "explanation": "The aorta is the main and largest artery that carries oxygenated blood from the left ventricle to the body."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Which blood cell is responsible for oxygen transport?",
+    "options": ["White blood cells", "Platelets", "Red blood cells", "Lymphocytes"],
+    "correct": 2,
+    "explanation": "Erythrocytes (RBCs) contain hemoglobin which binds and transports oxygen."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The most important way to prevent the spread of infection in hospital is:",
+    "options": ["Wearing masks", "Hand hygiene", "Using antibiotics", "Isolating all patients"],
+    "correct": 1,
+    "explanation": "Hand hygiene is the single most effective measure to prevent healthcare-associated infections."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which route of medication administration has the fastest effect?",
+    "options": ["Oral", "Intramuscular", "Intravenous", "Subcutaneous"],
+    "correct": 2,
+    "explanation": "Intravenous (IV) route delivers medication directly into the bloodstream, providing the fastest onset."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The founder of Psychoanalytic theory is:",
+    "options": ["Ivan Pavlov", "Sigmund Freud", "Erik Erikson", "Jean Piaget"],
+    "correct": 1,
+    "explanation": "Sigmund Freud developed the psychoanalytic theory focusing on the unconscious mind."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "HIV virus primarily attacks which type of cell?",
+    "options": ["Red blood cells", "CD4 T-helper cells", "Platelets", "Nerve cells"],
+    "correct": 1,
+    "explanation": "HIV targets CD4 T-lymphocytes, weakening the immune system."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of burns, the first action should be:",
+    "options": ["Apply oil", "Apply ice directly", "Cool the area with running water", "Cover with bandage immediately"],
+    "correct": 2,
+    "explanation": "Cooling with running water for 10-20 minutes reduces tissue damage."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal resting pulse rate for adults is:",
+    "options": ["40-60 beats/min", "60-100 beats/min", "100-120 beats/min", "120-140 beats/min"],
+    "correct": 1,
+    "explanation": "Normal adult pulse rate is 60-100 beats per minute."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with jaundice will show which sign?",
+    "options": ["Pale stool", "Yellow sclera and skin", "High blood pressure", "Bradycardia"],
+    "correct": 1,
+    "explanation": "Jaundice is characterized by yellow discoloration of skin and sclera due to high bilirubin."
+  },
+  {
+    "topic": "Communication in Nursing",
+    "question": "Active listening in nursing includes:",
+    "options": ["Interrupting the patient", "Maintaining eye contact and nodding", "Changing the subject", "Giving advice immediately"],
+    "correct": 1,
+    "explanation": "Maintaining eye contact, nodding, and paraphrasing show active listening."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The master gland of the endocrine system is:",
+    "options": ["Thyroid gland", "Pituitary gland", "Adrenal gland", "Pancreas"],
+    "correct": 1,
+    "explanation": "The pituitary gland controls other endocrine glands."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Bed sore is also known as:",
+    "options": ["Pressure ulcer", "Contusion", "Abrasion", "Laceration"],
+    "correct": 0,
+    "explanation": "Pressure ulcer (decubitus ulcer) occurs due to prolonged pressure on skin."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is a defense mechanism?",
+    "options": ["Denial", "Motivation", "Perception", "Cognition"],
+    "correct": 0,
+    "explanation": "Denial is a common ego defense mechanism."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Sterilization means:",
+    "options": ["Killing all microorganisms", "Killing only bacteria", "Reducing microorganisms", "Cleaning with soap"],
+    "correct": 0,
+    "explanation": "Sterilization is the complete destruction of all forms of microbial life."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The anterior fontanel usually closes by:",
+    "options": ["3 months", "6 months", "12-18 months", "24 months"],
+    "correct": 2,
+    "explanation": "The anterior fontanel normally closes between 12-18 months of age."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Ryle’s tube is used for:",
+    "options": ["Oxygen administration", "Nasogastric feeding", "Urinary catheterization", "IV infusion"],
+    "correct": 1,
+    "explanation": "Ryle’s tube (NG tube) is used for gastric feeding and aspiration."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The bone that protects the brain is:",
+    "options": ["Vertebra", "Skull", "Ribs", "Pelvis"],
+    "correct": 1,
+    "explanation": "The cranium (skull) protects the brain."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "The classic sign of inflammation is:",
+    "options": ["Pain, heat, redness, swelling", "Numbness", "Pallor", "Itching only"],
+    "correct": 0,
+    "explanation": "The four cardinal signs of inflammation are redness, heat, swelling, and pain."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "A drug used to lower blood pressure is called:",
+    "options": ["Antipyretic", "Antihypertensive", "Antibiotic", "Analgesic"],
+    "correct": 1,
+    "explanation": "Antihypertensive drugs are used to treat high blood pressure."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In fracture, the limb should be:",
+    "options": ["Moved frequently", "Immobilized", "Massaged", "Heated"],
+    "correct": 1,
+    "explanation": "Immobilization prevents further damage."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The focus of primary health care is:",
+    "options": ["Curative care only", "Prevention and health promotion", "Hospital management", "Research only"],
+    "correct": 1,
+    "explanation": "Primary health care emphasizes prevention, promotion, and community participation."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Insulin is secreted by:",
+    "options": ["Alpha cells", "Beta cells of pancreas", "Thyroid gland", "Adrenal cortex"],
+    "correct": 1,
+    "explanation": "Beta cells of the islets of Langerhans secrete insulin."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The nursing process is:",
+    "options": ["Linear", "Cyclic and dynamic", "Only assessment", "Only documentation"],
+    "correct": 1,
+    "explanation": "The nursing process is a systematic, cyclic, and ongoing method."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Maslow’s hierarchy starts with:",
+    "options": ["Self-esteem", "Physiological needs", "Self-actualization", "Safety needs"],
+    "correct": 1,
+    "explanation": "Physiological needs are the most basic level."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Autoclave uses:",
+    "options": ["Dry heat", "Moist heat under pressure", "Chemicals", "Radiation"],
+    "correct": 1,
+    "explanation": "Autoclave uses steam under pressure for sterilization."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Hypertension is defined as BP higher than:",
+    "options": ["120/80 mmHg", "130/85 mmHg", "140/90 mmHg", "110/70 mmHg"],
+    "correct": 2,
+    "explanation": "140/90 mmHg or above is generally considered hypertension."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with myocardial infarction typically complains of:",
+    "options": ["Severe chest pain", "Mild headache", "Abdominal pain", "Joint pain"],
+    "correct": 0,
+    "explanation": "Crushing chest pain radiating to arm/jaw is classic for MI."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Wearing gloves is an example of:",
+    "options": ["Medical asepsis", "Surgical asepsis", "Isolation", "Sterilization"],
+    "correct": 0,
+    "explanation": "Gloves are part of medical asepsis (clean technique)."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The voice box is called:",
+    "options": ["Pharynx", "Larynx", "Trachea", "Esophagus"],
+    "correct": 1,
+    "explanation": "The larynx contains the vocal cords."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "Exclusive breastfeeding is recommended up to:",
+    "options": ["3 months", "6 months", "9 months", "12 months"],
+    "correct": 1,
+    "explanation": "WHO recommends exclusive breastfeeding for the first 6 months."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For epistaxis (nosebleed), the patient should:",
+    "options": ["Lie down flat", "Lean forward and pinch nose", "Tilt head backward", "Blow nose hard"],
+    "correct": 1,
+    "explanation": "Leaning forward and pinching the soft part of the nose helps stop bleeding."
+  },
+  {
+    "topic": "Communication in Nursing",
+    "question": "Non-verbal communication includes:",
+    "options": ["Speaking", "Body language", "Writing", "Reading"],
+    "correct": 1,
+    "explanation": "Facial expression, posture, and gestures are non-verbal cues."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Socialization mainly occurs in:",
+    "options": ["School only", "Family", "Hospital", "Market"],
+    "correct": 1,
+    "explanation": "Family is the primary agent of socialization."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Malaria is transmitted by:",
+    "options": ["Housefly", "Anopheles mosquito", "Aedes mosquito", "Ticks"],
+    "correct": 1,
+    "explanation": "Female Anopheles mosquito transmits Plasmodium parasite."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of documentation is to:",
+    "options": ["Only for legal purpose", "Ensure continuity of care", "Only for research", "Waste time"],
+    "correct": 1,
+    "explanation": "Proper documentation ensures continuity and quality of care."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The functional unit of the nervous system is:",
+    "options": ["Nephron", "Neuron", "Alveoli", "Osteocyte"],
+    "correct": 1,
+    "explanation": "Neuron is the basic structural and functional unit of the nervous system."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A common complication of diabetes mellitus is:",
+    "options": ["Hypoglycemia", "Neuropathy", "Hyperthyroidism", "Asthma"],
+    "correct": 1,
+    "explanation": "Diabetic neuropathy is a common long-term complication."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Paracetamol is primarily used as:",
+    "options": ["Antibiotic", "Antipyretic and analgesic", "Antihistamine", "Antacid"],
+    "correct": 1,
+    "explanation": "Paracetamol (acetaminophen) reduces fever and pain."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "Oral Rehydration Solution (ORS) is used for:",
+    "options": ["Malaria", "Diarrhea and dehydration", "Cough", "Fever"],
+    "correct": 1,
+    "explanation": "ORS prevents and treats dehydration due to diarrhea."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The most common hospital-acquired infection is:",
+    "options": ["Pneumonia", "Urinary tract infection", "Wound infection", "Bloodstream infection"],
+    "correct": 1,
+    "explanation": "Catheter-associated UTI is very common."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Bile is produced by:",
+    "options": ["Stomach", "Liver", "Pancreas", "Kidney"],
+    "correct": 1,
+    "explanation": "The liver produces bile which helps in fat digestion."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Stress is best managed by:",
+    "options": ["Avoiding all problems", "Coping strategies and relaxation", "Ignoring it", "Anger"],
+    "correct": 1,
+    "explanation": "Healthy coping mechanisms help manage stress."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Tetanus is caused by:",
+    "options": ["Virus", "Clostridium tetani", "Bacteria (Gram positive)", "Fungus"],
+    "correct": 1,
+    "explanation": "Clostridium tetani produces tetanus toxin."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Tachycardia means:",
+    "options": ["Slow heart rate", "Fast heart rate", "Normal rate", "Irregular rate"],
+    "correct": 1,
+    "explanation": "Tachycardia is heart rate >100 beats/min in adults."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of poisoning, the first step is:",
+    "options": ["Give milk", "Call emergency services", "Induce vomiting always", "Give antidote"],
+    "correct": 1,
+    "explanation": "Seeking professional help immediately is priority."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The Apgar score is assessed at:",
+    "options": ["1 and 5 minutes after birth", "Only after 10 minutes", "Before birth", "After 1 hour"],
+    "correct": 0,
+    "explanation": "Apgar score is done at 1 minute and 5 minutes after birth."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Informed consent is related to:",
+    "options": ["Patient’s right", "Nurse’s duty", "Doctor’s order only", "Hospital policy"],
+    "correct": 0,
+    "explanation": "Informed consent respects patient autonomy."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The number of chromosomes in human cells is:",
+    "options": ["23", "46", "48", "22"],
+    "correct": 1,
+    "explanation": "Normal human somatic cells have 46 chromosomes."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with COPD should be given oxygen:",
+    "options": ["High concentration", "Low flow rate", "100% oxygen", "No oxygen"],
+    "correct": 1,
+    "explanation": "Low flow oxygen prevents suppression of respiratory drive."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "A common side effect of morphine is:",
+    "options": ["Diarrhea", "Respiratory depression", "Hypertension", "Insomnia"],
+    "correct": 1,
+    "explanation": "Opioids like morphine can cause respiratory depression."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The Expanded Program on Immunization (EPI) includes vaccine against:",
+    "options": ["Only Polio", "Multiple childhood diseases", "Only Hepatitis B", "Cancer only"],
+    "correct": 1,
+    "explanation": "EPI covers multiple vaccine-preventable diseases."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The functional unit of the lung is:",
+    "options": ["Bronchus", "Alveoli", "Trachea", "Bronchiole"],
+    "correct": 1,
+    "explanation": "Alveoli are the tiny air sacs where gas exchange occurs."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which is the correct order of the Nursing Process?",
+    "options": ["Assessment, Diagnosis, Planning, Implementation, Evaluation", "Planning, Assessment, Diagnosis, Evaluation, Implementation", "Diagnosis, Assessment, Implementation, Planning, Evaluation", "Evaluation, Implementation, Diagnosis, Planning, Assessment"],
+    "correct": 0,
+    "explanation": "ADPIE is the standard order of the nursing process."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Who proposed the theory of Psychosocial Development?",
+    "options": ["Sigmund Freud", "Erik Erikson", "Jean Piaget", "Abraham Maslow"],
+    "correct": 1,
+    "explanation": "Erik Erikson developed the 8 stages of psychosocial development."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which organism causes Tuberculosis?",
+    "options": ["Staphylococcus", "Mycobacterium tuberculosis", "Streptococcus", "E. coli"],
+    "correct": 1,
+    "explanation": "Mycobacterium tuberculosis is the causative agent of TB."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The immediate management of fracture includes:",
+    "options": ["Massage the area", "Immobilization and support", "Apply heat", "Encourage movement"],
+    "correct": 1,
+    "explanation": "Immobilization prevents further injury."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Normal pH of blood is:",
+    "options": ["7.35-7.45", "6.8-7.0", "7.8-8.0", "4.5-5.5"],
+    "correct": 0,
+    "explanation": "Blood pH is slightly alkaline, normally 7.35-7.45."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Hand washing should be done for at least:",
+    "options": ["5 seconds", "20 seconds", "60 seconds", "2 seconds"],
+    "correct": 1,
+    "explanation": "WHO recommends at least 20 seconds of hand washing."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with hypoglycemia may show:",
+    "options": ["Hot dry skin", "Sweating and confusion", "Slow breathing", "High blood sugar"],
+    "correct": 1,
+    "explanation": "Sweating, tremors, and confusion are common signs of low blood sugar."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Aspirin is classified as:",
+    "options": ["Antibiotic", "NSAID", "Antiviral", "Antifungal"],
+    "correct": 1,
+    "explanation": "Aspirin is a non-steroidal anti-inflammatory drug (NSAID)."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "Head control is usually achieved by an infant at:",
+    "options": ["8 months", "3-4 months", "12 months", "1 month"],
+    "correct": 1,
+    "explanation": "Most infants achieve steady head control by 3-4 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The best way to prevent vaccine-preventable diseases is:",
+    "options": ["Isolation", "Immunization", "Antibiotics", "Bed rest"],
+    "correct": 1,
+    "explanation": "Vaccination is the most effective preventive measure."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The hormone that regulates sleep-wake cycle is:",
+    "options": ["Insulin", "Melatonin", "Adrenaline", "Thyroxine"],
+    "correct": 1,
+    "explanation": "Melatonin is produced by the pineal gland and regulates circadian rhythm."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which is an example of subjective data?",
+    "options": ["Blood pressure 120/80", "Patient says 'I have pain'", "Temperature 37°C", "Wound size 3 cm"],
+    "correct": 1,
+    "explanation": "Subjective data is what the patient reports."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is a basic human need according to Maslow?",
+    "options": ["Self-actualization", "Physiological needs", "Esteem", "Love and belonging"],
+    "correct": 1,
+    "explanation": "Physiological needs (food, water, air) are the most basic."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Hepatitis B is transmitted mainly through:",
+    "options": ["Air", "Blood and body fluids", "Food", "Mosquito bite"],
+    "correct": 1,
+    "explanation": "Hepatitis B is a blood-borne virus."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a bee sting, the first step is:",
+    "options": ["Apply ice", "Remove the stinger", "Apply heat", "Give antibiotic"],
+    "correct": 1,
+    "explanation": "Remove the stinger carefully to prevent more venom release."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Bradypnea means:",
+    "options": ["Fast breathing", "Slow breathing", "Normal breathing", "Irregular breathing"],
+    "correct": 1,
+    "explanation": "Bradypnea is abnormally slow respiratory rate."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A common symptom of appendicitis is:",
+    "options": ["Pain in right lower quadrant", "Left upper quadrant pain", "Chest pain", "Back pain only"],
+    "correct": 0,
+    "explanation": "Pain starting periumbilical and moving to right lower quadrant is classic."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest organ of the body is:",
+    "options": ["Liver", "Skin", "Heart", "Brain"],
+    "correct": 1,
+    "explanation": "The skin is the largest organ by surface area."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Sterile technique is required for:",
+    "options": ["Bed bath", "Wound dressing change", "Oral medication", "Vital signs"],
+    "correct": 1,
+    "explanation": "Invasive procedures like wound care require sterile technique."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Perception is influenced by:",
+    "options": ["Only genetics", "Culture and past experience", "Only age", "Only education"],
+    "correct": 1,
+    "explanation": "Perception is shaped by culture, experience, and expectations."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is a fungal infection?",
+    "options": ["Malaria", "Candidiasis", "Typhoid", "Cholera"],
+    "correct": 1,
+    "explanation": "Candidiasis (thrush) is caused by Candida fungus."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Antibiotics are effective against:",
+    "options": ["Viruses", "Bacteria", "All microorganisms", "Fungi only"],
+    "correct": 1,
+    "explanation": "Antibiotics target bacteria."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The first vaccine given after birth is usually:",
+    "options": ["Measles", "BCG and Hepatitis B", "Polio", "DPT"],
+    "correct": 1,
+    "explanation": "BCG and Hepatitis B are commonly given at birth."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The goal of family planning is:",
+    "options": ["Only population control", "Maternal and child health improvement", "Economic growth only", "Education"],
+    "correct": 1,
+    "explanation": "Family planning improves health outcomes for mothers and children."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The knee joint is an example of:",
+    "options": ["Ball and socket joint", "Hinge joint", "Pivot joint", "Saddle joint"],
+    "correct": 1,
+    "explanation": "The knee is a hinge joint allowing flexion and extension."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of back care is to:",
+    "options": ["Prevent pressure ulcer", "Only clean skin", "Provide massage only", "Apply lotion"],
+    "correct": 0,
+    "explanation": "Back care prevents pressure sores and promotes comfort."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "Cyanosis indicates:",
+    "options": ["High oxygen level", "Poor oxygenation", "Normal condition", "Fever"],
+    "correct": 1,
+    "explanation": "Bluish discoloration of skin/mucosa indicates hypoxia."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of fainting, the patient should be placed in:",
+    "options": ["Sitting position", "Supine with legs elevated", "Prone position", "Standing"],
+    "correct": 1,
+    "explanation": "This position improves blood flow to the brain."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "A positive attitude towards health is part of:",
+    "options": ["Cultural practice", "Health belief model", "Economic status", "Political influence"],
+    "correct": 1,
+    "explanation": "Health belief model explains health-related behaviors."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Boiling water kills most:",
+    "options": ["Spores", "Vegetative bacteria", "Viruses only", "All microbes"],
+    "correct": 1,
+    "explanation": "Boiling is effective against vegetative forms but not all spores."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal respiratory rate for adults is:",
+    "options": ["8-12/min", "12-20/min", "25-30/min", "30-40/min"],
+    "correct": 1,
+    "explanation": "Normal adult respiratory rate is 12-20 breaths per minute."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The cerebellum is responsible for:",
+    "options": ["Thinking", "Balance and coordination", "Vision", "Hearing"],
+    "correct": 1,
+    "explanation": "The cerebellum controls balance and fine motor movements."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which is a non-verbal cue?",
+    "options": ["Speaking clearly", "Facial expression", "Writing notes", "Reading book"],
+    "correct": 1,
+    "explanation": "Facial expressions convey emotions non-verbally."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The antidote for morphine overdose is:",
+    "options": ["Atropine", "Naloxone", "Adrenaline", "Vitamin K"],
+    "correct": 1,
+    "explanation": "Naloxone is used to reverse opioid overdose."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "Normal birth weight of a newborn is approximately:",
+    "options": ["1.5 kg", "2.5-3.5 kg", "4.5 kg", "1 kg"],
+    "correct": 1,
+    "explanation": "Average birth weight is around 2.5-3.5 kg."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "Safe drinking water is a component of:",
+    "options": ["Primary prevention", "Tertiary prevention", "Curative care", "Rehabilitation"],
+    "correct": 0,
+    "explanation": "Provision of safe water is primary prevention."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with anemia may have:",
+    "options": ["Polycythemia", "Pallor and fatigue", "High hemoglobin", "Hypertension"],
+    "correct": 1,
+    "explanation": "Pallor and fatigue are common in anemia."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The hormone secreted by thyroid gland is:",
+    "options": ["Insulin", "Thyroxine", "Glucagon", "Cortisol"],
+    "correct": 1,
+    "explanation": "Thyroxine (T4) regulates metabolism."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to identify a patient before giving medication is:",
+    "options": ["Asking name only", "Checking ID band", "Looking at face", "Asking room number"],
+    "correct": 1,
+    "explanation": "Two patient identifiers (name and ID band) should be used."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Grief is a normal reaction to:",
+    "options": ["Success", "Loss", "Happiness", "Wealth"],
+    "correct": 1,
+    "explanation": "Grief is a natural response to significant loss."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is a vector-borne disease?",
+    "options": ["Typhoid", "Malaria", "Cholera", "Tuberculosis"],
+    "correct": 1,
+    "explanation": "Malaria is transmitted by Anopheles mosquito."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For bleeding wound, apply:",
+    "options": ["Tight bandage immediately", "Direct pressure", "Ice only", "Hot water"],
+    "correct": 1,
+    "explanation": "Direct pressure helps control bleeding."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Fever is defined as temperature above:",
+    "options": ["37°C", "38°C", "36°C", "39.5°C"],
+    "correct": 1,
+    "explanation": "Body temperature above 38°C is generally considered fever."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The number of chambers in human heart is:",
+    "options": ["2", "4", "3", "6"],
+    "correct": 1,
+    "explanation": "The heart has four chambers: two atria and two ventricles."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Isolation technique is used for:",
+    "options": ["All patients", "Infectious patients", "Healthy patients", "Only children"],
+    "correct": 1,
+    "explanation": "Isolation prevents spread of infection."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with COPD is at risk of:",
+    "options": ["Hypoxemia", "Hyperglycemia", "Hypertension only", "Anemia"],
+    "correct": 0,
+    "explanation": "Chronic hypoxia is common in COPD."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Digoxin is used for:",
+    "options": ["Hypertension", "Heart failure and arrhythmias", "Diabetes", "Asthma"],
+    "correct": 1,
+    "explanation": "Digoxin increases cardiac contractility."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "Weaning should ideally start at:",
+    "options": ["3 months", "6 months", "1 year", "2 years"],
+    "correct": 1,
+    "explanation": "Complementary feeding starts around 6 months along with breastfeeding."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Cold Chain' is related to:",
+    "options": ["Food preservation", "Vaccine storage", "Water purification", "Waste management"],
+    "correct": 1,
+    "explanation": "Cold chain maintains vaccine potency."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The smallest unit of life is:",
+    "options": ["Tissue", "Organ", "Cell", "System"],
+    "correct": 2,
+    "explanation": "Cell is the basic structural and functional unit of life."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The most common route for drug administration is:",
+    "options": ["Intravenous", "Oral", "Intramuscular", "Subcutaneous"],
+    "correct": 1,
+    "explanation": "Oral route is the most common and convenient method."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which theory focuses on cognitive development in children?",
+    "options": ["Freud's theory", "Piaget's theory", "Erikson's theory", "Maslow's theory"],
+    "correct": 1,
+    "explanation": "Jean Piaget developed the theory of cognitive development."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "AIDS is caused by:",
+    "options": ["Bacteria", "Virus", "Fungus", "Protozoa"],
+    "correct": 1,
+    "explanation": "HIV (Human Immunodeficiency Virus) causes AIDS."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of electric shock, the first action is:",
+    "options": ["Pour water", "Switch off the current", "Start CPR immediately", "Give saline"],
+    "correct": 1,
+    "explanation": "Ensure safety by disconnecting the power source first."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The voice box is scientifically known as:",
+    "options": ["Pharynx", "Larynx", "Trachea", "Esophagus"],
+    "correct": 1,
+    "explanation": "Larynx contains vocal cords and is called the voice box."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which is a nursing diagnosis?",
+    "options": ["Hypertension", "Acute pain related to surgery", "Diabetes mellitus", "Pneumonia"],
+    "correct": 1,
+    "explanation": "Nursing diagnosis is a clinical judgment about patient response."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with heart failure may have:",
+    "options": ["Polyuria", "Edema in legs", "Hyperactivity", "Weight loss"],
+    "correct": 1,
+    "explanation": "Fluid retention causes edema in heart failure."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Penicillin belongs to which group of drugs?",
+    "options": ["Antipyretic", "Antibiotic", "Analgesic", "Antacid"],
+    "correct": 1,
+    "explanation": "Penicillin is a beta-lactam antibiotic."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The fontanel closes by:",
+    "options": ["6 months", "12-18 months", "24 months", "36 months"],
+    "correct": 1,
+    "explanation": "Anterior fontanel usually closes between 12-18 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": " ORS is mainly used in:",
+    "options": ["Fever", "Diarrhea", "Cough", "Malaria"],
+    "correct": 1,
+    "explanation": "ORS prevents dehydration caused by diarrhea."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "Which organ produces bile?",
+    "options": ["Kidney", "Liver", "Stomach", "Pancreas"],
+    "correct": 1,
+    "explanation": "The liver produces bile which helps in fat digestion."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of documentation is:",
+    "options": ["Legal protection and continuity of care", "Only for hospital record", "To waste time", "Only for research"],
+    "correct": 0,
+    "explanation": "Documentation ensures continuity, communication, and legal safety."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Stress is best described as:",
+    "options": ["Always harmful", "A response to demands", "Only physical", "Only mental"],
+    "correct": 1,
+    "explanation": "Stress is the body's response to any demand or change."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which disease is caused by protozoa?",
+    "options": ["Tuberculosis", "Malaria", "Tetanus", "Cholera"],
+    "correct": 1,
+    "explanation": "Malaria is caused by Plasmodium (protozoa)."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For nosebleed, the correct position is:",
+    "options": ["Head tilted backward", "Head tilted forward and pinch nose", "Lying flat", "Sitting with head down"],
+    "correct": 1,
+    "explanation": "Leaning forward prevents blood from going into the throat."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal blood pressure for adult is:",
+    "options": ["140/90 mmHg", "120/80 mmHg", "160/100 mmHg", "90/60 mmHg"],
+    "correct": 1,
+    "explanation": "120/80 mmHg is considered normal blood pressure."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with diabetes should monitor:",
+    "options": ["Blood sugar level", "Only temperature", "Only pulse", "Only respiration"],
+    "correct": 0,
+    "explanation": "Regular blood glucose monitoring is essential in diabetes."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest part of the brain is:",
+    "options": ["Cerebellum", "Cerebrum", "Brainstem", "Hypothalamus"],
+    "correct": 1,
+    "explanation": "The cerebrum is responsible for higher functions."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Aseptic technique is used to:",
+    "options": ["Prevent infection", "Clean the room", "Give comfort", "Reduce cost"],
+    "correct": 0,
+    "explanation": "Aseptic technique prevents introduction of pathogens."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Socialization process starts from:",
+    "options": ["School", "Family", "College", "Workplace"],
+    "correct": 1,
+    "explanation": "Family is the primary agent of socialization."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Ringworm is caused by:",
+    "options": ["Bacteria", "Fungus", "Virus", "Parasite"],
+    "correct": 1,
+    "explanation": "Ringworm (tinea) is a fungal skin infection."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The side effect of morphine includes:",
+    "options": ["Diarrhea", "Constipation", "Hypertension", "Tachycardia"],
+    "correct": 1,
+    "explanation": "Opioids commonly cause constipation."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The milestone of smiling in infants occurs at:",
+    "options": ["1 month", "2-3 months", "6 months", "9 months"],
+    "correct": 1,
+    "explanation": "Social smile usually appears around 2-3 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main aim of antenatal care is:",
+    "options": ["Only delivery", "Early detection of risk and health promotion", "Only immunization", "Postnatal care"],
+    "correct": 1,
+    "explanation": "Antenatal care focuses on monitoring and promoting maternal health."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The pacemaker of the heart is:",
+    "options": ["AV node", "SA node", "Purkinje fibers", "Bundle of His"],
+    "correct": 1,
+    "explanation": "Sinoatrial (SA) node is the natural pacemaker."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best position for liver biopsy is:",
+    "options": ["Supine", "Right lateral", "Left lateral", "Prone"],
+    "correct": 1,
+    "explanation": "Right lateral position helps prevent bleeding after liver biopsy."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with hyperthyroidism may have:",
+    "options": ["Weight gain", "Weight loss and tachycardia", "Bradycardia", "Cold intolerance"],
+    "correct": 1,
+    "explanation": "Hyperthyroidism increases metabolic rate leading to weight loss."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of drowning, priority is:",
+    "options": ["Give food", "Airway management and CPR", "Warm the patient", "Give medicine"],
+    "correct": 1,
+    "explanation": "Restoring breathing is the first priority."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Tachycardia means heart rate above:",
+    "options": ["60/min", "100/min", "80/min", "40/min"],
+    "correct": 1,
+    "explanation": "Heart rate above 100 beats per minute is tachycardia."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The organ that filters blood is:",
+    "options": ["Liver", "Kidney", "Spleen", "Pancreas"],
+    "correct": 1,
+    "explanation": "Kidneys filter blood and form urine."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Informed consent is required for:",
+    "options": ["Routine vital signs", "Invasive procedures and surgery", "Oral medication", "Bed bath"],
+    "correct": 1,
+    "explanation": "Informed consent is necessary for any invasive procedure."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is an example of non-verbal communication?",
+    "options": ["Speaking", "Body posture", "Writing", "Reading"],
+    "correct": 1,
+    "explanation": "Body language is a powerful form of non-verbal communication."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Hand washing is an example of:",
+    "options": ["Surgical asepsis", "Medical asepsis", "Sterilization", "Disinfection"],
+    "correct": 1,
+    "explanation": "Hand washing is medical asepsis (clean technique)."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Warfarin is monitored by:",
+    "options": ["aPTT", "PT/INR", "Blood sugar", "CBC"],
+    "correct": 1,
+    "explanation": "Prothrombin time (PT/INR) is used to monitor warfarin."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The vaccine for measles is given at:",
+    "options": ["Birth", "9 months", "6 weeks", "3 months"],
+    "correct": 1,
+    "explanation": "Measles vaccine (MR) is usually given at 9 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The concept of 'Health for All' was introduced by:",
+    "options": ["WHO in 1978", "UNICEF", "Red Cross", "Government"],
+    "correct": 0,
+    "explanation": "Alma-Ata Declaration (1978) introduced 'Health for All'."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The bone marrow produces:",
+    "options": ["Red blood cells", "Bile", "Insulin", "Bile salts"],
+    "correct": 0,
+    "explanation": "Bone marrow is the primary site of hematopoiesis (blood cell production)."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent pressure ulcer is:",
+    "options": ["Frequent position change", "Giving more food", "Applying powder", "Keeping patient in one position"],
+    "correct": 0,
+    "explanation": "Regular repositioning every 2 hours reduces pressure on bony prominences."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Empathy' means:",
+    "options": ["Feeling sorry for someone", "Understanding another's feelings", "Ignoring emotions", "Giving advice"],
+    "correct": 1,
+    "explanation": "Empathy is the ability to understand and share the feelings of another."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is a live attenuated vaccine?",
+    "options": ["BCG", "DPT", "Hepatitis B", "Tetanus toxoid"],
+    "correct": 0,
+    "explanation": "BCG is a live attenuated vaccine against tuberculosis."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of heat stroke, the priority is to:",
+    "options": ["Cover with blanket", "Cool the body rapidly", "Give hot drink", "Make the patient run"],
+    "correct": 1,
+    "explanation": "Rapid cooling is essential to lower core body temperature."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal urine output per day for adult is approximately:",
+    "options": ["500 ml", "1500-2000 ml", "3000 ml", "5000 ml"],
+    "correct": 1,
+    "explanation": "Normal daily urine output is about 1.5 to 2 liters."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Which is a right of the patient?",
+    "options": ["Right to refuse treatment", "Right to demand free treatment", "Right to see all hospital records", "Right to change doctor anytime"],
+    "correct": 0,
+    "explanation": "Patients have the right to informed refusal of treatment."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with peptic ulcer should avoid:",
+    "options": ["Milk", "Spicy and acidic food", "Rice", "Banana"],
+    "correct": 1,
+    "explanation": "Spicy, acidic, and fried foods can aggravate peptic ulcers."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used in hypertensive crisis is:",
+    "options": ["Paracetamol", "Nifedipine or Nitroglycerin", "Amoxicillin", "Metformin"],
+    "correct": 1,
+    "explanation": "Rapid-acting antihypertensives are used in hypertensive emergency."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The Babinski reflex is normal in:",
+    "options": ["Adults", "Infants up to 12-18 months", "Only in elderly", "Never normal"],
+    "correct": 1,
+    "explanation": "Positive Babinski reflex is normal in infants until the nervous system matures."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The best indicator of good community health is:",
+    "options": ["Low infant mortality rate", "High hospital admission", "High birth rate", "More doctors"],
+    "correct": 0,
+    "explanation": "Low infant mortality rate is a key indicator of community health status."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The joint between skull bones is called:",
+    "options": ["Hinge joint", "Suture", "Ball and socket", "Pivot"],
+    "correct": 1,
+    "explanation": "Skull bones are joined by immovable fibrous joints called sutures."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to dispose of sharp waste is:",
+    "options": ["In black bag", "In puncture-proof sharp container", "In general dustbin", "Burn it"],
+    "correct": 1,
+    "explanation": "Sharps must be disposed in puncture-proof containers to prevent injury."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Motivation is best defined as:",
+    "options": ["Force that initiates and directs behavior", "Only punishment", "Only reward", "Genetic factor"],
+    "correct": 0,
+    "explanation": "Motivation drives and directs human behavior toward goals."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of tetanus is:",
+    "options": ["Virus", "Clostridium tetani", "Bacteria (Gram positive spore forming)", "Fungus"],
+    "correct": 1,
+    "explanation": "Clostridium tetani produces tetanospasmin toxin."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For sprain, the immediate management is:",
+    "options": ["RICE (Rest, Ice, Compression, Elevation)", "Hot fomentation", "Massage", "Apply tight bandage only"],
+    "correct": 0,
+    "explanation": "RICE method is standard first aid for sprains and strains."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Hypotension is defined as blood pressure below:",
+    "options": ["90/60 mmHg", "120/80 mmHg", "140/90 mmHg", "160/100 mmHg"],
+    "correct": 0,
+    "explanation": "Blood pressure below 90/60 mmHg is generally considered hypotension."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with pneumonia may have:",
+    "options": ["Productive cough and fever", "Only headache", "Joint pain", "Abdominal pain"],
+    "correct": 0,
+    "explanation": "Fever, cough with sputum, and difficulty breathing are common in pneumonia."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The hormone that controls blood sugar is:",
+    "options": ["Thyroxine", "Insulin", "Adrenaline", "Estrogen"],
+    "correct": 1,
+    "explanation": "Insulin lowers blood glucose by facilitating cellular uptake."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct temperature for storing vaccines is:",
+    "options": ["Room temperature", "2°C to 8°C", "Below 0°C", "Above 25°C"],
+    "correct": 1,
+    "explanation": "Vaccines are stored in the refrigerator between +2°C to +8°C."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is a symptom of depression?",
+    "options": ["Excessive happiness", "Persistent sadness and loss of interest", "High energy", "Increased appetite always"],
+    "correct": 1,
+    "explanation": "Persistent low mood and anhedonia are hallmark symptoms of depression."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is an example of vector?",
+    "options": ["Housefly", "Mosquito", "Both", "None"],
+    "correct": 2,
+    "explanation": "Mosquito is a biological vector for diseases like malaria."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug of choice for typhoid fever is:",
+    "options": ["Paracetamol", "Ciprofloxacin or Azithromycin", "Aspirin", "Antacid"],
+    "correct": 1,
+    "explanation": "Fluoroquinolones or macrolides are commonly used for typhoid."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The eruption of first tooth usually occurs at:",
+    "options": ["3 months", "6-10 months", "18 months", "24 months"],
+    "correct": 1,
+    "explanation": "Primary teeth usually start erupting around 6 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The full form of ANC is:",
+    "options": ["Acute Nursing Care", "Antenatal Care", "After Neonatal Care", "Annual Nutrition Chart"],
+    "correct": 1,
+    "explanation": "ANC stands for Antenatal Care."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal heart rate of a newborn is:",
+    "options": ["60-80/min", "120-160/min", "80-100/min", "40-60/min"],
+    "correct": 1,
+    "explanation": "Normal newborn heart rate is 120-160 beats per minute."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to check respiration is:",
+    "options": ["Tell the patient to breathe deeply", "Count while patient is unaware", "Ask patient to hold breath", "Count only chest movement"],
+    "correct": 1,
+    "explanation": "Respiratory rate should be counted unobtrusively."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with jaundice will have:",
+    "options": ["Yellow sclera", "Pale skin", "High BP", "Low pulse"],
+    "correct": 0,
+    "explanation": "Yellow discoloration of sclera and skin is characteristic of jaundice."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For fracture of spine, the patient should be moved:",
+    "options": ["Quickly", "With log roll technique by multiple persons", "Alone", "In sitting position"],
+    "correct": 1,
+    "explanation": "Log roll technique prevents further spinal cord injury."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal temperature in Celsius is:",
+    "options": ["36.5 - 37.5°C", "38 - 39°C", "35 - 36°C", "39 - 40°C"],
+    "correct": 0,
+    "explanation": "Normal body temperature range is approximately 36.5°C to 37.5°C."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The exchange of gases occurs in:",
+    "options": ["Trachea", "Alveoli", "Bronchus", "Pharynx"],
+    "correct": 1,
+    "explanation": "Gas exchange (O2 and CO2) takes place in the alveoli."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The term 'Nosocomial infection' means:",
+    "options": ["Community acquired", "Hospital acquired", "Viral infection", "Water borne"],
+    "correct": 1,
+    "explanation": "Nosocomial infections are acquired in healthcare settings."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Personality development is influenced by:",
+    "options": ["Only genetics", "Heredity and environment", "Only school", "Only friends"],
+    "correct": 1,
+    "explanation": "Both nature (genetics) and nurture (environment) shape personality."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is used for sterilization in hospitals?",
+    "options": ["Boiling", "Autoclave", "Soap", "Alcohol"],
+    "correct": 1,
+    "explanation": "Autoclave is the most reliable method for sterilization."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The route with 100% bioavailability is:",
+    "options": ["Oral", "Intravenous", "Intramuscular", "Subcutaneous"],
+    "correct": 1,
+    "explanation": "IV route delivers drug directly into bloodstream (100% bioavailability)."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "Exclusive breastfeeding is recommended for:",
+    "options": ["First 3 months", "First 6 months", "First 1 year", "First 2 weeks"],
+    "correct": 1,
+    "explanation": "WHO recommends exclusive breastfeeding for the first 6 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Cold Chain' is maintained for:",
+    "options": ["Food", "Vaccines", "Medicines only", "Water"],
+    "correct": 1,
+    "explanation": "Cold chain ensures vaccines remain potent."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The main function of RBC is:",
+    "options": ["Fight infection", "Transport oxygen", "Clot blood", "Produce antibodies"],
+    "correct": 1,
+    "explanation": "Red blood cells contain hemoglobin which carries oxygen."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct temperature for tepid sponging is:",
+    "options": ["40-45°C", "26-32°C", "50°C", "10°C"],
+    "correct": 1,
+    "explanation": "Tepid water (26-32°C) is used to reduce high fever."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Id, Ego, Superego' was given by:",
+    "options": ["Erikson", "Freud", "Piaget", "Maslow"],
+    "correct": 1,
+    "explanation": "Sigmund Freud proposed the structural model of personality."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which disease is spread by droplet infection?",
+    "options": ["Malaria", "Tuberculosis", "Cholera", "Typhoid"],
+    "correct": 1,
+    "explanation": "TB spreads through airborne droplets."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The treatment for minor burn is:",
+    "options": ["Apply butter", "Cool with running water", "Apply ice directly", "Cover with bandage only"],
+    "correct": 1,
+    "explanation": "Cooling with running water for 10-20 minutes is the best first aid."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest gland in the body is:",
+    "options": ["Thyroid", "Liver", "Pancreas", "Adrenal"],
+    "correct": 1,
+    "explanation": "The liver is the largest internal organ and gland."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of NGT feeding is:",
+    "options": ["Provide nutrition when oral intake is not possible", "Give medicine only", "Check blood sugar", "Give oxygen"],
+    "correct": 0,
+    "explanation": "Nasogastric tube is used for enteral nutrition."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with COPD should receive oxygen at:",
+    "options": ["High flow", "Low flow rate", "100%", "No oxygen"],
+    "correct": 1,
+    "explanation": "High concentration oxygen can suppress respiratory drive in COPD patients."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used to treat hypoglycemia is:",
+    "options": ["Insulin", "Glucose", "Metformin", "Aspirin"],
+    "correct": 1,
+    "explanation": "Oral or IV glucose is used to correct low blood sugar."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The weight of a 1-year-old child is approximately:",
+    "options": ["5 kg", "10 kg", "15 kg", "20 kg"],
+    "correct": 1,
+    "explanation": "Average weight at 1 year is about triple the birth weight (around 9-10 kg)."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The target of IMNCI is:",
+    "options": ["Reduce child mortality", "Only maternal health", "Only family planning", "Adult health"],
+    "correct": 0,
+    "explanation": "Integrated Management of Neonatal and Childhood Illness aims to reduce under-5 mortality."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal GFR (Glomerular Filtration Rate) is approximately:",
+    "options": ["50 ml/min", "125 ml/min", "200 ml/min", "300 ml/min"],
+    "correct": 1,
+    "explanation": "Normal GFR is about 125 ml/min/1.73m²."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to give IM injection is at:",
+    "options": ["45 degree angle", "90 degree angle", "15 degree angle", "30 degree angle"],
+    "correct": 1,
+    "explanation": "Intramuscular injections are given at 90 degrees."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is a sign of good mental health?",
+    "options": ["Always anxious", "Ability to cope with stress", "Social withdrawal", "Constant sadness"],
+    "correct": 1,
+    "explanation": "Good mental health includes resilience and coping ability."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Disinfection kills:",
+    "options": ["All microbes including spores", "Most vegetative bacteria", "Only viruses", "Only fungi"],
+    "correct": 1,
+    "explanation": "Disinfection reduces pathogenic microorganisms but may not kill spores."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The triangle of life in first aid includes:",
+    "options": ["Airway, Breathing, Circulation", "Food, Water, Shelter", "Rest, Ice, Compression", "Check, Call, Care"],
+    "correct": 0,
+    "explanation": "ABC (Airway, Breathing, Circulation) is the priority in basic life support."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal pulse rate for children (1-8 years) is:",
+    "options": ["60-80/min", "80-120/min", "120-160/min", "40-60/min"],
+    "correct": 1,
+    "explanation": "Normal pulse rate decreases with age."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with myocardial infarction typically has:",
+    "options": ["Crushing chest pain", "Mild headache", "Abdominal cramps", "Leg pain"],
+    "correct": 0,
+    "explanation": "Severe retrosternal chest pain is the hallmark symptom."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The part of brain responsible for memory is:",
+    "options": ["Cerebellum", "Hippocampus", "Medulla", "Pons"],
+    "correct": 1,
+    "explanation": "The hippocampus plays a major role in forming new memories."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct order of donning PPE is:",
+    "options": ["Gloves, Gown, Mask, Goggles", "Gown, Mask, Goggles, Gloves", "Mask, Gloves, Gown", "Any order"],
+    "correct": 1,
+    "explanation": "Gown first, then mask, goggles, and gloves last."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Defense mechanism 'Projection' means:",
+    "options": ["Attributing own feelings to others", "Denying reality", "Sublimation", "Regression"],
+    "correct": 0,
+    "explanation": "Projection involves blaming others for one's own unacceptable thoughts."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is an example of zoonotic disease?",
+    "options": ["Rabies", "Typhoid", "Cholera", "Hepatitis A"],
+    "correct": 0,
+    "explanation": "Rabies is transmitted from animals to humans."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The antidote for paracetamol overdose is:",
+    "options": ["Naloxone", "N-acetylcysteine", "Atropine", "Vitamin K"],
+    "correct": 1,
+    "explanation": "N-acetylcysteine is the specific antidote for acetaminophen toxicity."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'stranger anxiety' occurs at:",
+    "options": ["1 month", "6-8 months", "18 months", "3 years"],
+    "correct": 1,
+    "explanation": "Stranger anxiety typically peaks around 6-8 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main focus of 'Safe Motherhood' is:",
+    "options": ["Reduce maternal mortality", "Only child health", "Family planning", "Nutrition only"],
+    "correct": 0,
+    "explanation": "Safe motherhood initiatives aim to reduce maternal deaths."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal CSF pressure is:",
+    "options": ["50-100 mm H2O", "70-180 mm H2O", "200-300 mm H2O", "300-400 mm H2O"],
+    "correct": 1,
+    "explanation": "Normal cerebrospinal fluid pressure is 70-180 mm H2O."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best method to confirm NG tube placement is:",
+    "options": ["Auscultation", "X-ray", "pH testing of aspirate", "All of the above"],
+    "correct": 3,
+    "explanation": "X-ray is the gold standard; pH testing is also commonly used."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with ascites will show:",
+    "options": ["Distended abdomen", "Sunken eyes", "Weight loss", "Dry skin"],
+    "correct": 0,
+    "explanation": "Fluid accumulation in the peritoneal cavity causes abdominal distension."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For foreign body in eye, the action is:",
+    "options": ["Rub the eye", "Irrigate with clean water", "Apply pressure", "Use cotton bud"],
+    "correct": 1,
+    "explanation": "Gentle irrigation with clean water is recommended."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal respiratory rate for infants is:",
+    "options": ["10-20/min", "30-60/min", "15-25/min", "5-10/min"],
+    "correct": 1,
+    "explanation": "Newborns and infants have higher respiratory rates."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The valve between right atrium and right ventricle is:",
+    "options": ["Mitral valve", "Tricuspid valve", "Aortic valve", "Pulmonary valve"],
+    "correct": 1,
+    "explanation": "The tricuspid valve is on the right side of the heart."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of hand washing before and after patient contact is:",
+    "options": ["To look professional", "To prevent cross-infection", "To save time", "To follow hospital rule only"],
+    "correct": 1,
+    "explanation": "Hand hygiene is the most important infection control measure."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is an example of primary socialization?",
+    "options": ["School", "Family", "Workplace", "College"],
+    "correct": 1,
+    "explanation": "Family is the primary agent of socialization."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of Hepatitis A is:",
+    "options": ["Blood", "Fecal-oral route", "Sexual contact", "Droplet"],
+    "correct": 1,
+    "explanation": "Hepatitis A spreads through contaminated food and water."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for worm infestation is:",
+    "options": ["Antibiotic", "Anthelmintic", "Antifungal", "Antiviral"],
+    "correct": 1,
+    "explanation": "Anthelmintics like albendazole are used for intestinal worms."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The Denver Developmental Screening Test is used to assess:",
+    "options": ["Only weight", "Child development", "Only height", "Only nutrition"],
+    "correct": 1,
+    "explanation": "It screens for developmental delays in children."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main purpose of home visit is:",
+    "options": ["To give medicine only", "Health education and assessment", "Only record keeping", "To collect data"],
+    "correct": 1,
+    "explanation": "Home visits allow comprehensive family-centered care."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The sac that surrounds the heart is called:",
+    "options": ["Pericardium", "Pleura", "Peritoneum", "Meninges"],
+    "correct": 0,
+    "explanation": "The pericardium is the double-layered sac enclosing the heart."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct needle angle for subcutaneous injection is:",
+    "options": ["90 degrees", "45 degrees", "15 degrees", "180 degrees"],
+    "correct": 1,
+    "explanation": "Subcutaneous injections are usually given at 45-90 degrees."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The stage of 'Trust vs Mistrust' occurs in:",
+    "options": ["Adolescence", "Infancy", "Adulthood", "Old age"],
+    "correct": 1,
+    "explanation": "Erikson's first stage (0-18 months) is Trust vs Mistrust."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of syphilis is:",
+    "options": ["Treponema pallidum", "Neisseria gonorrhoeae", "Chlamydia", "HIV"],
+    "correct": 0,
+    "explanation": "Treponema pallidum (spirochete) causes syphilis."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The recovery position is used for:",
+    "options": ["Conscious patient", "Unconscious breathing patient", "Fracture patient", "Burn patient"],
+    "correct": 1,
+    "explanation": "Recovery position maintains airway in unconscious but breathing patients."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal volume of blood in an adult is approximately:",
+    "options": ["2-3 liters", "4-6 liters", "7-8 liters", "1 liter"],
+    "correct": 1,
+    "explanation": "An average adult has about 5 liters of blood."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent CAUTI is:",
+    "options": ["Remove catheter as soon as possible", "Keep catheter for long time", "Use antibiotic always", "Change catheter daily"],
+    "correct": 0,
+    "explanation": "Early removal of unnecessary catheters reduces infection risk."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with hypothyroidism may have:",
+    "options": ["Weight loss", "Weight gain and cold intolerance", "Tachycardia", "Diarrhea"],
+    "correct": 1,
+    "explanation": "Hypothyroidism slows metabolism leading to weight gain and cold sensitivity."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used to treat anaphylaxis is:",
+    "options": ["Adrenaline (Epinephrine)", "Paracetamol", "Insulin", "Antacid"],
+    "correct": 0,
+    "explanation": "Epinephrine is the first-line treatment for anaphylactic shock."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The Apgar score assesses:",
+    "options": ["Only weight", "Heart rate, respiration, color, tone, reflex", "Only length", "Only head circumference"],
+    "correct": 1,
+    "explanation": "Apgar score evaluates newborn's condition at 1 and 5 minutes."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main component of primary health care is:",
+    "options": ["Equitable distribution, community participation", "Only hospital care", "Specialist treatment", "Research only"],
+    "correct": 0,
+    "explanation": "Primary health care is based on Alma-Ata principles."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The functional unit of skeletal muscle is:",
+    "options": ["Neuron", "Sarcomere", "Nephron", "Alveoli"],
+    "correct": 1,
+    "explanation": "Sarcomere is the basic contractile unit of striated muscle."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to measure blood pressure is:",
+    "options": ["Cuff too tight", "Arm at heart level", "Patient standing only", "Cuff on leg"],
+    "correct": 1,
+    "explanation": "The arm should be supported at heart level for accurate reading."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is a psychosocial crisis of old age according to Erikson?",
+    "options": ["Identity vs Role Confusion", "Integrity vs Despair", "Intimacy vs Isolation", "Generativity vs Stagnation"],
+    "correct": 1,
+    "explanation": "The eighth stage is Ego Integrity vs Despair."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of HIV is:",
+    "options": ["Airborne", "Blood and sexual contact", "Food and water", "Mosquito bite"],
+    "correct": 1,
+    "explanation": "HIV is transmitted through blood, semen, vaginal fluids, and breast milk."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For snake bite, one should:",
+    "options": ["Apply tight tourniquet", "Immobilize limb and seek medical help", "Cut the wound", "Suck the venom"],
+    "correct": 1,
+    "explanation": "Immobilization and rapid transport to hospital is recommended."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal pulse pressure is approximately:",
+    "options": ["10-20 mmHg", "30-40 mmHg", "50-60 mmHg", "80 mmHg"],
+    "correct": 1,
+    "explanation": "Normal pulse pressure is about 40 mmHg (SBP - DBP)."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with DKA typically has:",
+    "options": ["Low blood sugar", "High blood sugar and acidosis", "Normal pH", "Hypokalemia only"],
+    "correct": 1,
+    "explanation": "Diabetic ketoacidosis features hyperglycemia and metabolic acidosis."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest vein in the body is:",
+    "options": ["Aorta", "Inferior vena cava", "Pulmonary vein", "Jugular vein"],
+    "correct": 1,
+    "explanation": "The inferior vena cava is the largest vein returning blood to the heart."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of informed consent is to:",
+    "options": ["Protect patient autonomy", "Only legal formality", "Reduce hospital cost", "Increase workload"],
+    "correct": 0,
+    "explanation": "Informed consent respects the patient's right to make decisions."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Maslow's hierarchy places 'Self-actualization' at:",
+    "options": ["Base level", "Top level", "Middle level", "Second level"],
+    "correct": 1,
+    "explanation": "Self-actualization is the highest level in Maslow's pyramid."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes peptic ulcer is:",
+    "options": ["Helicobacter pylori", "E. coli", "Staphylococcus", "Salmonella"],
+    "correct": 0,
+    "explanation": "Helicobacter pylori is a major cause of peptic ulcers."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The route with slowest absorption is:",
+    "options": ["Intravenous", "Oral", "Intramuscular", "Inhalation"],
+    "correct": 1,
+    "explanation": "Oral route has slower and variable absorption."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The fontanel that closes first is:",
+    "options": ["Anterior fontanel", "Posterior fontanel", "Both at same time", "None"],
+    "correct": 1,
+    "explanation": "Posterior fontanel closes by 2-3 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The '3 delays' model is related to:",
+    "options": ["Maternal mortality", "Child immunization", "Nutrition", "Water supply"],
+    "correct": 0,
+    "explanation": "The three delays model explains factors leading to maternal death."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal pH of urine is:",
+    "options": ["4.5-8.0", "1-3", "9-10", "8.5-9.5"],
+    "correct": 0,
+    "explanation": "Normal urine pH ranges from 4.5 to 8.0."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best site for IM injection in infants is:",
+    "options": ["Deltoid", "Vastus lateralis", "Gluteal", "Abdomen"],
+    "correct": 1,
+    "explanation": "Vastus lateralis is the preferred site for infants."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A common complication of immobility is:",
+    "options": ["Deep vein thrombosis", "Hyperactivity", "Weight gain", "Improved circulation"],
+    "correct": 0,
+    "explanation": "Prolonged immobility increases risk of DVT."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The Heimlich maneuver is used for:",
+    "options": ["Choking", "Bleeding", "Fracture", "Burn"],
+    "correct": 0,
+    "explanation": "Abdominal thrusts (Heimlich) are used for foreign body airway obstruction."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Hypertension stage 1 is:",
+    "options": ["130-139/80-89 mmHg", "120/80 mmHg", "140-159/90-99 mmHg", "Below 120/80"],
+    "correct": 0,
+    "explanation": "According to recent guidelines, 130-139/80-89 is stage 1 hypertension."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The number of pairs of cranial nerves is:",
+    "options": ["10", "12", "8", "14"],
+    "correct": 1,
+    "explanation": "There are 12 pairs of cranial nerves."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to dispose biomedical waste is:",
+    "options": ["Mix with general waste", "Segregate as per color code", "Burn in open", "Throw in river"],
+    "correct": 1,
+    "explanation": "Biomedical waste must be segregated according to color-coded bins."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is an example of secondary socialization?",
+    "options": ["Family", "School and peer group", "Birth", "Genetics"],
+    "correct": 1,
+    "explanation": "School and peers are agents of secondary socialization."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The term 'Sterilization' means:",
+    "options": ["Killing all microorganisms including spores", "Reducing microbes", "Cleaning only", "Disinfecting surfaces"],
+    "correct": 0,
+    "explanation": "Sterilization destroys all forms of microbial life."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug that increases urine output is called:",
+    "options": ["Diuretic", "Antidiuretic", "Antibiotic", "Antipyretic"],
+    "correct": 0,
+    "explanation": "Diuretics promote urine production."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The normal heart rate of a 5-year-old child is approximately:",
+    "options": ["60-80/min", "80-120/min", "120-160/min", "40-60/min"],
+    "correct": 1,
+    "explanation": "Heart rate decreases as the child grows older."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The full form of EPI is:",
+    "options": ["Expanded Program on Immunization", "Emergency Patient Initiative", "Early Pregnancy Intervention", "Extended Primary Investigation"],
+    "correct": 0,
+    "explanation": "EPI aims to vaccinate children against preventable diseases."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal daily calorie requirement for an adult male is approximately:",
+    "options": ["1500 kcal", "2500 kcal", "4000 kcal", "1000 kcal"],
+    "correct": 1,
+    "explanation": "Average requirement is around 2500 kcal depending on activity."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct order of abdominal examination is:",
+    "options": ["Inspection, Auscultation, Percussion, Palpation", "Palpation first", "Auscultation last", "Percussion first"],
+    "correct": 0,
+    "explanation": "Auscultation is done before palpation and percussion to avoid altering bowel sounds."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with liver cirrhosis may develop:",
+    "options": ["Ascites", "Hyperglycemia", "Hypertension only", "Weight gain always"],
+    "correct": 0,
+    "explanation": "Portal hypertension leads to ascites in cirrhosis."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for frostbite is:",
+    "options": ["Rub with snow", "Gradual rewarming with warm water", "Apply ice", "Hot water immersion"],
+    "correct": 1,
+    "explanation": "Rapid rewarming can cause further tissue damage."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal oxygen saturation (SpO2) is:",
+    "options": ["85-90%", "95-100%", "70-80%", "100-110%"],
+    "correct": 1,
+    "explanation": "Normal SpO2 is 95% or above on room air."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The hormone responsible for milk ejection is:",
+    "options": ["Prolactin", "Oxytocin", "Estrogen", "Progesterone"],
+    "correct": 1,
+    "explanation": "Oxytocin causes milk let-down reflex."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of catheterization is:",
+    "options": ["Relieve urinary retention", "Always for long term", "Only for diagnosis", "To increase infection"],
+    "correct": 0,
+    "explanation": "Indwelling catheter is used to relieve acute urinary retention."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Learned helplessness' is associated with:",
+    "options": ["Depression", "Anxiety", "Happiness", "Motivation"],
+    "correct": 0,
+    "explanation": "Learned helplessness is linked to depression."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism responsible for gas gangrene is:",
+    "options": ["Clostridium perfringens", "Staphylococcus", "Streptococcus", "E. coli"],
+    "correct": 0,
+    "explanation": "Clostridium perfringens causes gas gangrene."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug contraindicated in pregnancy is:",
+    "options": ["Paracetamol", "Tetracycline", "Folic acid", "Iron"],
+    "correct": 1,
+    "explanation": "Tetracyclines can cause tooth discoloration in fetus."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The first solid food usually introduced is:",
+    "options": ["Rice cereal", "Meat", "Egg", "Honey"],
+    "correct": 0,
+    "explanation": "Iron-fortified rice cereal is often the first complementary food."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Baby Friendly Hospital Initiative' promotes:",
+    "options": ["Breastfeeding", "Formula feeding", "Early weaning", "Bottle feeding"],
+    "correct": 0,
+    "explanation": "BFHI supports exclusive breastfeeding."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal WBC count is:",
+    "options": ["4,000-11,000/mm³", "1,000-2,000/mm³", "15,000-20,000/mm³", "500-1,000/mm³"],
+    "correct": 0,
+    "explanation": "Normal white blood cell count is 4,000 to 11,000 per cubic millimeter."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best indicator of dehydration in infant is:",
+    "options": ["Sunken fontanel", "High BP", "Weight gain", "Pink skin"],
+    "correct": 0,
+    "explanation": "Sunken fontanel is a sign of moderate to severe dehydration."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with renal failure will have:",
+    "options": ["High serum creatinine", "Low creatinine", "Normal potassium", "High calcium"],
+    "correct": 0,
+    "explanation": "Elevated serum creatinine indicates impaired kidney function."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for epistaxis includes:",
+    "options": ["Pinch the soft part of nose and lean forward", "Tilt head back", "Lie flat", "Apply ice on forehead only"],
+    "correct": 0,
+    "explanation": "Leaning forward prevents swallowing blood."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal temperature in axilla is:",
+    "options": ["36.5-37.5°C", "37.5-38.5°C", "35-36°C", "38-39°C"],
+    "correct": 0,
+    "explanation": "Axillary temperature is slightly lower than oral."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The cranial nerve responsible for vision is:",
+    "options": ["Optic nerve (II)", "Olfactory nerve", "Facial nerve", "Vagus nerve"],
+    "correct": 0,
+    "explanation": "Cranial nerve II (Optic) is responsible for vision."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of mouth care is to:",
+    "options": ["Prevent infection and promote comfort", "Only clean teeth", "Give medicine", "Check temperature"],
+    "correct": 0,
+    "explanation": "Oral care prevents stomatitis and maintains hygiene."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Catharsis' means:",
+    "options": ["Release of emotional tension", "Suppression", "Denial", "Projection"],
+    "correct": 0,
+    "explanation": "Catharsis is the process of releasing strong emotions."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The vaccine for Hepatitis B is:",
+    "options": ["Live attenuated", "Recombinant", "Toxoid", "Killed"],
+    "correct": 1,
+    "explanation": "Hepatitis B vaccine is a recombinant vaccine."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used in status epilepticus is:",
+    "options": ["Diazepam or Lorazepam", "Paracetamol", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Benzodiazepines are first-line treatment for status epilepticus."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The milestone of walking without support is at:",
+    "options": ["6 months", "9 months", "12-15 months", "18 months"],
+    "correct": 2,
+    "explanation": "Most children walk independently by 12-15 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'GOBI' strategy includes:",
+    "options": ["Growth monitoring, Oral rehydration, Breastfeeding, Immunization", "Only immunization", "Only nutrition", "Only family planning"],
+    "correct": 0,
+    "explanation": "GOBI is a UNICEF strategy for child survival."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal hemoglobin level for adult male is:",
+    "options": ["8-10 g/dl", "13-18 g/dl", "20 g/dl", "5-7 g/dl"],
+    "correct": 1,
+    "explanation": "Normal Hb for adult males is approximately 13-18 g/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to give bed bath is:",
+    "options": ["Head to toe", "Toe to head", "Random order", "Only back"],
+    "correct": 0,
+    "explanation": "Head-to-toe method maintains dignity and prevents chilling."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with fracture will show:",
+    "options": ["Crepitus and deformity", "Only pain", "No swelling", "Normal movement"],
+    "correct": 0,
+    "explanation": "Crepitus, swelling, and deformity are classic signs."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The treatment for hypoglycemia includes:",
+    "options": ["Give sugar or glucose", "Give insulin", "Give salt", "Give water only"],
+    "correct": 0,
+    "explanation": "Fast-acting carbohydrate is given for low blood sugar."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal urine output per hour is:",
+    "options": ["10-20 ml", "30-50 ml", "100 ml", "5 ml"],
+    "correct": 1,
+    "explanation": "Minimum acceptable urine output is 30 ml/hour."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The part of brain that controls breathing is:",
+    "options": ["Cerebrum", "Medulla oblongata", "Cerebellum", "Hypothalamus"],
+    "correct": 1,
+    "explanation": "The medulla oblongata controls vital functions like respiration."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of back massage is to:",
+    "options": ["Promote circulation and comfort", "Only clean skin", "Give medicine", "Check temperature"],
+    "correct": 0,
+    "explanation": "Back massage improves circulation and reduces pressure."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum sodium level is:",
+    "options": ["135-145 mEq/L", "150-160 mEq/L", "120-130 mEq/L", "160-170 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal serum sodium range is 135-145 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to administer ear drops in adults is:",
+    "options": ["Pull pinna up and back", "Pull pinna down and back", "Pull pinna forward", "No need to pull"],
+    "correct": 0,
+    "explanation": "Pulling the pinna up and back straightens the ear canal in adults."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Classical Conditioning' is associated with:",
+    "options": ["Pavlov", "Skinner", "Freud", "Piaget"],
+    "correct": 0,
+    "explanation": "Ivan Pavlov is famous for classical conditioning experiments."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of whooping cough is:",
+    "options": ["Bordetella pertussis", "Streptococcus", "Mycobacterium", "Virus"],
+    "correct": 0,
+    "explanation": "Bordetella pertussis causes pertussis (whooping cough)."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for poisoning by ingestion is:",
+    "options": ["Induce vomiting always", "Do not induce vomiting, seek medical help", "Give milk", "Give water"],
+    "correct": 1,
+    "explanation": "Do not induce vomiting unless advised by poison control."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal potassium level is:",
+    "options": ["2.5-3.5 mEq/L", "3.5-5.0 mEq/L", "5.5-6.5 mEq/L", "1.5-2.5 mEq/L"],
+    "correct": 1,
+    "explanation": "Normal serum potassium is 3.5-5.0 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best site for insulin injection is:",
+    "options": ["Abdomen", "Deltoid", "Gluteal", "Thigh only"],
+    "correct": 0,
+    "explanation": "Abdomen has fastest and most consistent absorption."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with hyperkalemia may show:",
+    "options": ["Peaked T waves on ECG", "Flat T waves", "Normal ECG", "ST elevation"],
+    "correct": 0,
+    "explanation": "Hyperkalemia causes peaked T waves and can lead to arrhythmias."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used to treat constipation is:",
+    "options": ["Laxative", "Antidiarrheal", "Antacid", "Antibiotic"],
+    "correct": 0,
+    "explanation": "Laxatives promote bowel movement."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of pincer grasp occurs at:",
+    "options": ["3 months", "9-10 months", "15 months", "18 months"],
+    "correct": 1,
+    "explanation": "Pincer grasp (thumb and index finger) develops around 9-10 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main purpose of 'School Health Program' is:",
+    "options": ["Early detection of health problems and health education", "Only immunization", "Only nutrition", "Sports only"],
+    "correct": 0,
+    "explanation": "School health programs focus on prevention and health promotion."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal BUN (Blood Urea Nitrogen) level is:",
+    "options": ["7-20 mg/dL", "30-40 mg/dL", "50-60 mg/dL", "1-5 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal BUN range is 7-20 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to give rectal suppository is:",
+    "options": ["Insert with pointed end first", "Insert with blunt end first", "No need to lubricate", "Patient in supine position"],
+    "correct": 0,
+    "explanation": "Pointed end is inserted first for easy placement."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Operant Conditioning' is associated with:",
+    "options": ["Pavlov", "B.F. Skinner", "Freud", "Erikson"],
+    "correct": 1,
+    "explanation": "B.F. Skinner developed operant conditioning theory."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The vaccine for polio is:",
+    "options": ["OPV and IPV", "Only DPT", "BCG", "Hepatitis B"],
+    "correct": 0,
+    "explanation": "Both Oral Polio Vaccine and Inactivated Polio Vaccine are used."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for fracture includes:",
+    "options": ["Immobilization and elevation", "Massage", "Hot compress", "Movement"],
+    "correct": 0,
+    "explanation": "Immobilization prevents further damage."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal hemoglobin for adult female is:",
+    "options": ["12-16 g/dL", "8-10 g/dL", "18-20 g/dL", "5-7 g/dL"],
+    "correct": 0,
+    "explanation": "Normal Hb for adult females is 12-16 g/dL."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with asthma will have:",
+    "options": ["Wheezing and dyspnea", "Bradycardia", "Hypertension", "No respiratory distress"],
+    "correct": 0,
+    "explanation": "Wheezing and shortness of breath are classic signs."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal platelet count is:",
+    "options": ["1,50,000-4,00,000/mm³", "50,000-1,00,000/mm³", "5,00,000-6,00,000/mm³", "10,000-20,000/mm³"],
+    "correct": 0,
+    "explanation": "Normal platelet count is 150,000 to 400,000 per cubic millimeter."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent hospital acquired infection is:",
+    "options": ["Hand hygiene", "Wearing mask always", "Giving antibiotics", "Isolation of all patients"],
+    "correct": 0,
+    "explanation": "Hand hygiene is the most effective single measure."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Which is an example of primary prevention?",
+    "options": ["Immunization", "Rehabilitation", "Surgery", "Treatment of disease"],
+    "correct": 0,
+    "explanation": "Immunization prevents disease before it occurs."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of leprosy is:",
+    "options": ["Mycobacterium leprae", "Mycobacterium tuberculosis", "Streptococcus", "Virus"],
+    "correct": 0,
+    "explanation": "Mycobacterium leprae causes leprosy (Hansen's disease)."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for hypertension is:",
+    "options": ["Antihypertensive", "Antibiotic", "Antipyretic", "Antacid"],
+    "correct": 0,
+    "explanation": "Antihypertensives lower blood pressure."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The eruption of deciduous teeth is completed by:",
+    "options": ["6 months", "2-3 years", "5 years", "1 year"],
+    "correct": 1,
+    "explanation": "All 20 primary teeth usually erupt by 2-3 years."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Under Five Clinic' focuses on:",
+    "options": ["Growth monitoring and nutrition", "Only immunization", "Maternal care", "Adult health"],
+    "correct": 0,
+    "explanation": "Under-five clinics monitor growth and provide integrated care."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal blood glucose level (fasting) is:",
+    "options": ["70-110 mg/dL", "140-160 mg/dL", "200 mg/dL", "50 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal fasting blood glucose is 70-110 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to collect urine specimen for culture is:",
+    "options": ["Midstream clean catch", "First morning urine", "Random sample", "Catheter sample only"],
+    "correct": 0,
+    "explanation": "Midstream clean catch reduces contamination."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with cholecystitis will have pain at:",
+    "options": ["Right upper quadrant", "Left lower quadrant", "Epigastric only", "Lower back"],
+    "correct": 0,
+    "explanation": "Pain in right upper quadrant is typical of gallbladder disease."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The treatment for hypoglycemia in conscious patient is:",
+    "options": ["Give 15g fast acting carbohydrate", "Give insulin", "Give salt", "Give water"],
+    "correct": 0,
+    "explanation": "15 grams of glucose or sugar is the standard treatment."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal CVP (Central Venous Pressure) is:",
+    "options": ["2-6 mmHg", "10-15 mmHg", "20 mmHg", "0 mmHg"],
+    "correct": 0,
+    "explanation": "Normal CVP is 2-6 mmHg."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest endocrine gland is:",
+    "options": ["Thyroid", "Pituitary", "Adrenal", "Pancreas"],
+    "correct": 0,
+    "explanation": "The thyroid gland is the largest endocrine gland."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of suctioning is to:",
+    "options": ["Clear airway secretions", "Give oxygen", "Check temperature", "Give medicine"],
+    "correct": 0,
+    "explanation": "Suctioning removes secretions to maintain patent airway."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Cognitive Dissonance' is related to:",
+    "options": ["Festinger", "Freud", "Skinner", "Piaget"],
+    "correct": 0,
+    "explanation": "Leon Festinger proposed the theory of cognitive dissonance."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of tetanus is:",
+    "options": ["Wound contamination with spores", "Droplet", "Food", "Sexual contact"],
+    "correct": 0,
+    "explanation": "Tetanus spores enter through contaminated wounds."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for malaria is:",
+    "options": ["Chloroquine or Artemisinin", "Penicillin", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Antimalarials like artemisinin-based combinations are used."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The milestone of sitting without support is at:",
+    "options": ["4 months", "6-8 months", "12 months", "2 months"],
+    "correct": 1,
+    "explanation": "Most infants sit without support by 6-8 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Vitamin A' supplementation is given to:",
+    "options": ["Children 6 months to 5 years", "Only pregnant women", "Only adults", "Only infants"],
+    "correct": 0,
+    "explanation": "Vitamin A supplementation prevents blindness in children."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal creatinine level is:",
+    "options": ["0.6-1.2 mg/dL", "2-3 mg/dL", "4-5 mg/dL", "0.1-0.5 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal serum creatinine is 0.6-1.2 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent falls in hospital is:",
+    "options": ["Bed rails, call bell, non-slip footwear", "Keep lights off", "Sedate patient", "Restrain patient"],
+    "correct": 0,
+    "explanation": "Fall prevention bundle includes multiple measures."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with pancreatitis will have:",
+    "options": ["Severe abdominal pain", "Chest pain", "Headache", "Joint pain"],
+    "correct": 0,
+    "explanation": "Epigastric pain radiating to back is classic in pancreatitis."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for sprained ankle is:",
+    "options": ["RICE method", "Hot compress", "Massage", "Tight bandage only"],
+    "correct": 0,
+    "explanation": "Rest, Ice, Compression, Elevation is standard."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal respiratory rate for adults is:",
+    "options": ["12-20 breaths/min", "8-12 breaths/min", "25-30 breaths/min", "5-10 breaths/min"],
+    "correct": 0,
+    "explanation": "Normal adult respiratory rate is 12-20 per minute."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The hormone that regulates calcium is:",
+    "options": ["Parathyroid hormone", "Insulin", "Glucagon", "Cortisol"],
+    "correct": 0,
+    "explanation": "PTH increases blood calcium levels."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of catheterization is to:",
+    "options": ["Relieve urinary retention", "Always long term", "Only for diagnosis", "Increase infection"],
+    "correct": 0,
+    "explanation": "Catheterization is used when patient cannot void."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Sublimation' is a defense mechanism where:",
+    "options": ["Unacceptable impulses are channeled into acceptable activities", "Denial", "Projection", "Regression"],
+    "correct": 0,
+    "explanation": "Sublimation is a mature defense mechanism."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes meningitis is:",
+    "options": ["Neisseria meningitidis", "E. coli only", "Staphylococcus", "Virus only"],
+    "correct": 0,
+    "explanation": "Neisseria meningitidis is a common cause of bacterial meningitis."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for peptic ulcer is:",
+    "options": ["Proton pump inhibitor", "Antibiotic only", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "PPIs like omeprazole reduce acid production."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'object permanence' occurs at:",
+    "options": ["Sensorimotor stage", "Preoperational stage", "Concrete stage", "Formal stage"],
+    "correct": 0,
+    "explanation": "According to Piaget, object permanence develops in sensorimotor stage."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'National Nutrition Program' focuses on:",
+    "options": ["Reducing malnutrition", "Only immunization", "Only family planning", "Adult health"],
+    "correct": 0,
+    "explanation": "It aims to improve nutritional status of vulnerable groups."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum calcium level is:",
+    "options": ["8.5-10.5 mg/dL", "12-14 mg/dL", "5-7 mg/dL", "15-17 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal total serum calcium is 8.5-10.5 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best position for unconscious patient is:",
+    "options": ["Recovery position", "Supine", "Prone", "Sitting"],
+    "correct": 0,
+    "explanation": "Recovery (lateral) position maintains airway."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Hierarchy of Needs' is given by:",
+    "options": ["Maslow", "Freud", "Erikson", "Piaget"],
+    "correct": 0,
+    "explanation": "Abraham Maslow proposed the hierarchy of needs."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of diphtheria is:",
+    "options": ["Corynebacterium diphtheriae", "Streptococcus", "Virus", "Fungus"],
+    "correct": 0,
+    "explanation": "Corynebacterium diphtheriae produces diphtheria toxin."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for insect bite includes:",
+    "options": ["Remove stinger if present and apply ice", "Apply heat", "Rub the area", "Apply butter"],
+    "correct": 0,
+    "explanation": "Remove stinger and cool the area."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum albumin level is:",
+    "options": ["3.5-5.0 g/dL", "1-2 g/dL", "6-7 g/dL", "0.5-1 g/dL"],
+    "correct": 0,
+    "explanation": "Normal albumin is 3.5-5.0 g/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of IV fluid is to:",
+    "options": ["Maintain hydration and electrolyte balance", "Only give medicine", "Check BP", "Give nutrition only"],
+    "correct": 0,
+    "explanation": "IV fluids restore fluid and electrolyte balance."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with hypothyroidism may show:",
+    "options": ["Bradycardia and weight gain", "Tachycardia", "Weight loss", "Diarrhea"],
+    "correct": 0,
+    "explanation": "Hypothyroidism slows metabolism."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for hyperthyroidism is:",
+    "options": ["Carbimazole or Methimazole", "Insulin", "Antibiotic", "Aspirin"],
+    "correct": 0,
+    "explanation": "Antithyroid drugs like carbimazole are used."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'social smile' occurs at:",
+    "options": ["2-3 months", "6 months", "9 months", "12 months"],
+    "correct": 0,
+    "explanation": "Social smile appears around 2-3 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'DPT' vaccine protects against:",
+    "options": ["Diphtheria, Pertussis, Tetanus", "Polio only", "Measles", "Hepatitis"],
+    "correct": 0,
+    "explanation": "DPT is a combined vaccine for three diseases."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal uric acid level is:",
+    "options": ["3.5-7.2 mg/dL", "8-10 mg/dL", "1-2 mg/dL", "12-15 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal uric acid range is approximately 3.5-7.2 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent aspiration during feeding is:",
+    "options": ["Elevate head of bed 30-45 degrees", "Feed in supine position", "Feed quickly", "Give large bolus"],
+    "correct": 0,
+    "explanation": "Semi-Fowler's position reduces aspiration risk."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Attachment Theory' is associated with:",
+    "options": ["John Bowlby", "Freud", "Skinner", "Piaget"],
+    "correct": 0,
+    "explanation": "John Bowlby developed attachment theory."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes gonorrhea is:",
+    "options": ["Neisseria gonorrhoeae", "Treponema pallidum", "Chlamydia", "HIV"],
+    "correct": 0,
+    "explanation": "Neisseria gonorrhoeae is the causative agent."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for nosebleed is:",
+    "options": ["Pinch nose and lean forward", "Tilt head back", "Lie flat", "Apply pressure on forehead"],
+    "correct": 0,
+    "explanation": "Leaning forward prevents blood swallowing."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal fasting blood sugar level is:",
+    "options": ["70-110 mg/dL", "140-200 mg/dL", "50-60 mg/dL", "250 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal fasting blood glucose is 70-110 mg/dL."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with angina pectoris has:",
+    "options": ["Chest pain on exertion", "Constant pain", "No pain", "Abdominal pain"],
+    "correct": 0,
+    "explanation": "Angina is chest pain due to myocardial ischemia."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal chloride level is:",
+    "options": ["96-106 mEq/L", "120-130 mEq/L", "80-90 mEq/L", "140-150 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal serum chloride is 96-106 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of fowler's position is to:",
+    "options": ["Improve breathing", "Prevent aspiration", "Both", "None"],
+    "correct": 2,
+    "explanation": "Semi-upright position helps lung expansion and reduces aspiration risk."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Psychosexual Development' is associated with:",
+    "options": ["Freud", "Erikson", "Piaget", "Maslow"],
+    "correct": 0,
+    "explanation": "Freud proposed psychosexual stages."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of plague is:",
+    "options": ["Yersinia pestis", "Salmonella", "E. coli", "Virus"],
+    "correct": 0,
+    "explanation": "Yersinia pestis causes bubonic plague."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for tuberculosis is:",
+    "options": ["Rifampicin, INH, Pyrazinamide", "Penicillin", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Standard anti-TB drugs include RIPE regimen."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'parallel play' occurs at:",
+    "options": ["Toddler stage", "Infancy", "School age", "Adolescence"],
+    "correct": 0,
+    "explanation": "Parallel play is common in toddlers (2-3 years)."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'National Rural Health Mission' focuses on:",
+    "options": ["Improving rural healthcare", "Urban health only", "Only education", "Only family planning"],
+    "correct": 0,
+    "explanation": "NRHM aims to strengthen rural health infrastructure."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal magnesium level is:",
+    "options": ["1.5-2.5 mEq/L", "3-4 mEq/L", "0.5-1 mEq/L", "5-6 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal serum magnesium is 1.5-2.5 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent pressure ulcer is:",
+    "options": ["Frequent repositioning", "Keeping patient in one position", "Applying powder only", "Giving more food"],
+    "correct": 0,
+    "explanation": "Regular turning every 2 hours is key."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with gout has high level of:",
+    "options": ["Uric acid", "Glucose", "Calcium", "Sodium"],
+    "correct": 0,
+    "explanation": "Hyperuricemia causes gout."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for dislocation is:",
+    "options": ["Immobilization and medical help", "Forceful reduction", "Massage", "Hot compress"],
+    "correct": 0,
+    "explanation": "Do not attempt reduction at scene."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal hematocrit for adult male is:",
+    "options": ["40-54%", "30-35%", "55-60%", "20-25%"],
+    "correct": 0,
+    "explanation": "Normal hematocrit for males is 40-54%."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal bicarbonate level is:",
+    "options": ["22-26 mEq/L", "30-35 mEq/L", "15-20 mEq/L", "40 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal HCO3 is 22-26 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to give eye drops is:",
+    "options": ["Drop into lower conjunctival sac", "Direct on cornea", "Close eye tightly", "Patient looking up"],
+    "correct": 0,
+    "explanation": "Lower sac prevents medication from flowing out."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Unconscious Mind' is associated with:",
+    "options": ["Freud", "Skinner", "Piaget", "Maslow"],
+    "correct": 0,
+    "explanation": "Freud emphasized the role of the unconscious."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of typhoid is:",
+    "options": ["Salmonella typhi", "E. coli", "Vibrio cholerae", "Shigella"],
+    "correct": 0,
+    "explanation": "Salmonella typhi causes typhoid fever."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for pain relief is:",
+    "options": ["Analgesic", "Antibiotic", "Antipyretic", "Antacid"],
+    "correct": 0,
+    "explanation": "Analgesics relieve pain."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'separation anxiety' peaks at:",
+    "options": ["6-18 months", "3 years", "5 years", "Newborn"],
+    "correct": 0,
+    "explanation": "Separation anxiety is most intense between 6-18 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'ICDS' program focuses on:",
+    "options": ["Integrated Child Development Services", "Adult education", "Family planning", "Water supply"],
+    "correct": 0,
+    "explanation": "ICDS provides nutrition, health, and education to children."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The functional unit of the kidney is:",
+    "options": ["Glomerulus", "Nephron", "Ureter", "Renal pelvis"],
+    "correct": 1,
+    "explanation": "Nephron is the structural and functional unit of the kidney."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The first step in the nursing process is:",
+    "options": ["Implementation", "Assessment", "Evaluation", "Planning"],
+    "correct": 1,
+    "explanation": "Assessment is the initial step of the nursing process."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Erikson's stage for school age children is:",
+    "options": ["Industry vs Inferiority", "Identity vs Role Confusion", "Trust vs Mistrust", "Intimacy vs Isolation"],
+    "correct": 0,
+    "explanation": "Industry vs Inferiority is the stage for school-age children (6-12 years)."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The bacterium responsible for cholera is:",
+    "options": ["Vibrio cholerae", "Salmonella typhi", "E. coli", "Staphylococcus aureus"],
+    "correct": 0,
+    "explanation": "Vibrio cholerae causes cholera through contaminated water."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The immediate management of a burn is:",
+    "options": ["Apply butter or oil", "Cool with running water", "Apply ice directly", "Cover with dry cloth only"],
+    "correct": 1,
+    "explanation": "Cooling with running water reduces tissue damage."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The largest artery in the body is the:",
+    "options": ["Pulmonary artery", "Aorta", "Coronary artery", "Femoral artery"],
+    "correct": 1,
+    "explanation": "The aorta is the main artery carrying oxygenated blood."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Hand hygiene is most effective when done for at least:",
+    "options": ["5 seconds", "20 seconds", "60 seconds", "2 seconds"],
+    "correct": 1,
+    "explanation": "WHO recommends 20 seconds of hand washing."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "Kussmaul breathing is seen in:",
+    "options": ["Hypoglycemia", "Diabetic Ketoacidosis", "Heart failure", "Pneumonia"],
+    "correct": 1,
+    "explanation": "Kussmaul respiration compensates for metabolic acidosis."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "Before giving digoxin, the nurse should check:",
+    "options": ["Blood pressure", "Apical pulse for one full minute", "Respiratory rate", "Temperature"],
+    "correct": 1,
+    "explanation": "Digoxin is held if pulse is below 60/min."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "A 6-month-old infant should be able to:",
+    "options": ["Walk independently", "Sit with support and roll over", "Speak two-word sentences", "Ride a tricycle"],
+    "correct": 1,
+    "explanation": "Rolling and sitting with support are expected at 6 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The primary goal of a home visit for TB patient is to:",
+    "options": ["Give daily medicine only", "Assess adherence and side effects", "Replace sputum test", "Isolate the patient permanently"],
+    "correct": 1,
+    "explanation": "Focus is on treatment adherence and monitoring."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The cranial nerve responsible for smell is:",
+    "options": ["Optic nerve", "Olfactory nerve", "Facial nerve", "Vagus nerve"],
+    "correct": 1,
+    "explanation": "Cranial nerve I (Olfactory) is for smell."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Maslow's hierarchy starts with:",
+    "options": ["Self-actualization", "Esteem needs", "Physiological needs", "Love and belonging"],
+    "correct": 2,
+    "explanation": "Physiological needs are the most basic level."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Culture is best defined as:",
+    "options": ["Genetic traits", "Shared beliefs, values and practices", "Economic status", "Individual personality"],
+    "correct": 1,
+    "explanation": "Culture is learned patterns shared by a group."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Hospital acquired infection is also called:",
+    "options": ["Community acquired", "Nosocomial", "Viral", "Waterborne"],
+    "correct": 1,
+    "explanation": "Nosocomial infections are acquired in healthcare settings."
+  },
+  {
+    "topic": "First Aid",
+    "question": "In case of snake bite, the first step is:",
+    "options": ["Apply tight tourniquet", "Immobilize the limb and seek help", "Cut the wound", "Suck the venom"],
+    "correct": 1,
+    "explanation": "Immobilization slows venom spread."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal adult body temperature range is:",
+    "options": ["35-36°C", "36.5-37.5°C", "38-39°C", "34-35°C"],
+    "correct": 1,
+    "explanation": "Normal oral temperature is approximately 36.5-37.5°C."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with DKA typically has:",
+    "options": ["Kussmaul respirations and fruity breath", "Slow shallow breathing", "Bradycardia", "Hypotension only"],
+    "correct": 0,
+    "explanation": "Kussmaul breathing compensates for metabolic acidosis."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The hormone that lowers blood glucose is:",
+    "options": ["Glucagon", "Insulin", "Cortisol", "Adrenaline"],
+    "correct": 1,
+    "explanation": "Insulin facilitates glucose uptake into cells."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The implementation phase of nursing process includes:",
+    "options": ["Formulating diagnosis", "Setting goals", "Carrying out interventions", "Evaluating outcomes"],
+    "correct": 2,
+    "explanation": "Implementation is carrying out the planned nursing actions."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "Erikson's stage for adolescence is:",
+    "options": ["Trust vs Mistrust", "Identity vs Role Confusion", "Intimacy vs Isolation", "Generativity vs Stagnation"],
+    "correct": 1,
+    "explanation": "Adolescents struggle with identity formation."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is a fungal infection?",
+    "options": ["Candidiasis", "Malaria", "Typhoid", "Cholera"],
+    "correct": 0,
+    "explanation": "Candidiasis is caused by Candida fungus."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug monitored by aPTT is:",
+    "options": ["Warfarin", "Heparin", "Aspirin", "Insulin"],
+    "correct": 1,
+    "explanation": "Activated partial thromboplastin time monitors heparin."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The anterior fontanel closes by:",
+    "options": ["3 months", "6 months", "12-18 months", "24 months"],
+    "correct": 2,
+    "explanation": "Anterior fontanel usually closes between 12-18 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The epidemiological triangle includes:",
+    "options": ["Agent, Host, Environment", "Only agent", "Only host", "Only environment"],
+    "correct": 0,
+    "explanation": "The triangle explains disease causation."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal WBC count is:",
+    "options": ["4,000-11,000/mm³", "1,000-2,000/mm³", "15,000-25,000/mm³", "500-1,000/mm³"],
+    "correct": 0,
+    "explanation": "Normal white blood cell count is 4,000-11,000 per mm³."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "Sterile technique is required for:",
+    "options": ["Bed bath", "Wound dressing", "Oral care", "Vital signs"],
+    "correct": 1,
+    "explanation": "Invasive procedures like wound care require sterility."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with chest tube shows continuous bubbling in water seal. This indicates:",
+    "options": ["Normal", "Air leak in the system", "Lung re-expanded", "Obstruction"],
+    "correct": 1,
+    "explanation": "Continuous bubbling suggests an air leak."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a conscious choking adult, the maneuver is:",
+    "options": ["Heimlich maneuver", "Back blows only", "CPR", "Abdominal thrust only"],
+    "correct": 0,
+    "explanation": "Abdominal thrusts (Heimlich) are used for conscious choking."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal pulse rate for adults is:",
+    "options": ["40-60/min", "60-100/min", "100-120/min", "120-140/min"],
+    "correct": 1,
+    "explanation": "Normal resting heart rate is 60-100 beats per minute."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The master endocrine gland is:",
+    "options": ["Thyroid", "Pituitary", "Adrenal", "Pancreas"],
+    "correct": 1,
+    "explanation": "The pituitary gland controls other endocrine glands."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The nursing diagnosis is formulated in the:",
+    "options": ["Assessment phase", "Diagnosis phase", "Planning phase", "Evaluation phase"],
+    "correct": 1,
+    "explanation": "Diagnosis phase involves clinical judgment."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The stage of 'Generativity vs Stagnation' occurs in:",
+    "options": ["Adolescence", "Middle adulthood", "Old age", "Infancy"],
+    "correct": 1,
+    "explanation": "Middle adulthood (40-65 years) focuses on generativity."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "Which is transmitted by fecal-oral route?",
+    "options": ["Hepatitis A", "Hepatitis B", "HIV", "Malaria"],
+    "correct": 0,
+    "explanation": "Hepatitis A spreads through contaminated food/water."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The antidote for heparin overdose is:",
+    "options": ["Vitamin K", "Protamine sulfate", "Naloxone", "Atropine"],
+    "correct": 1,
+    "explanation": "Protamine sulfate reverses the effect of heparin."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'stranger anxiety' peaks at:",
+    "options": ["3 months", "6-9 months", "12 months", "18 months"],
+    "correct": 1,
+    "explanation": "Stranger anxiety is most intense around 6-9 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The primary prevention includes:",
+    "options": ["Immunization", "Rehabilitation", "Surgery", "Treatment"],
+    "correct": 0,
+    "explanation": "Immunization prevents disease occurrence."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal platelet count is:",
+    "options": ["1,50,000-4,00,000/mm³", "50,000-1,00,000/mm³", "5,00,000/mm³", "10,000/mm³"],
+    "correct": 0,
+    "explanation": "Normal range is 150,000 to 400,000 per mm³."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best indicator of fluid overload is:",
+    "options": ["Edema and weight gain", "Weight loss", "Dry skin", "Sunken eyes"],
+    "correct": 0,
+    "explanation": "Rapid weight gain and edema indicate fluid retention."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with cirrhosis may develop:",
+    "options": ["Ascites", "Hypoglycemia", "Hypertension only", "Weight loss always"],
+    "correct": 0,
+    "explanation": "Portal hypertension leads to ascites."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For frostbite, do not:",
+    "options": ["Rub the area with snow", "Gradually rewarm", "Protect from further cold", "Give warm fluids"],
+    "correct": 0,
+    "explanation": "Rubbing can cause further tissue damage."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal respiratory rate for adults is:",
+    "options": ["8-12/min", "12-20/min", "25-30/min", "30-40/min"],
+    "correct": 1,
+    "explanation": "Normal adult respiratory rate is 12-20 breaths per minute."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal blood pH is:",
+    "options": ["7.35-7.45", "6.8-7.0", "7.8-8.0", "4.5-5.5"],
+    "correct": 0,
+    "explanation": "Blood pH is slightly alkaline (7.35-7.45)."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to dispose sharps is:",
+    "options": ["Puncture proof container", "General dustbin", "Black bag", "Burn it"],
+    "correct": 0,
+    "explanation": "Sharps must go in puncture-proof containers."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Cognitive Development' is associated with:",
+    "options": ["Piaget", "Freud", "Erikson", "Maslow"],
+    "correct": 0,
+    "explanation": "Jean Piaget developed stages of cognitive development."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of Hepatitis B is:",
+    "options": ["Blood and body fluids", "Fecal-oral", "Airborne", "Mosquito"],
+    "correct": 0,
+    "explanation": "Hepatitis B is blood-borne."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug that causes dry cough is:",
+    "options": ["ACE inhibitor", "Beta blocker", "Calcium channel blocker", "Diuretic"],
+    "correct": 0,
+    "explanation": "ACE inhibitors commonly cause persistent dry cough."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "Exclusive breastfeeding is recommended up to:",
+    "options": ["3 months", "6 months", "9 months", "12 months"],
+    "correct": 1,
+    "explanation": "WHO recommends exclusive breastfeeding for first 6 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Cold Chain' is used for:",
+    "options": ["Vaccine storage", "Food preservation", "Water purification", "Waste management"],
+    "correct": 0,
+    "explanation": "Cold chain maintains vaccine potency."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum potassium level is:",
+    "options": ["2.5-3.5 mEq/L", "3.5-5.0 mEq/L", "5.5-6.5 mEq/L", "1.0-2.0 mEq/L"],
+    "correct": 1,
+    "explanation": "Normal serum potassium is 3.5-5.0 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct angle for IM injection is:",
+    "options": ["15 degrees", "90 degrees", "45 degrees", "30 degrees"],
+    "correct": 1,
+    "explanation": "Intramuscular injections are given at 90 degrees."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The stage of 'Intimacy vs Isolation' occurs in:",
+    "options": ["Young adulthood", "Adolescence", "Middle age", "Old age"],
+    "correct": 0,
+    "explanation": "Young adulthood focuses on forming intimate relationships."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of tetanus is:",
+    "options": ["Clostridium tetani", "Staphylococcus aureus", "Streptococcus", "E. coli"],
+    "correct": 0,
+    "explanation": "Clostridium tetani produces tetanus toxin."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a sprained ankle, the first aid is:",
+    "options": ["RICE method", "Hot compress immediately", "Massage the area", "Tight bandage only"],
+    "correct": 0,
+    "explanation": "Rest, Ice, Compression, Elevation is standard."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal blood urea nitrogen (BUN) level is:",
+    "options": ["7-20 mg/dL", "25-35 mg/dL", "40-50 mg/dL", "1-5 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal BUN is 7-20 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best position for a patient with dyspnea is:",
+    "options": ["Supine", "Fowler's position", "Prone", "Trendelenburg"],
+    "correct": 1,
+    "explanation": "Fowler's position improves lung expansion."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with hyperkalemia may show:",
+    "options": ["Peaked T waves on ECG", "Flat T waves", "ST depression", "Normal ECG"],
+    "correct": 0,
+    "explanation": "Hyperkalemia causes peaked T waves and arrhythmias."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The antidote for warfarin overdose is:",
+    "options": ["Protamine sulfate", "Vitamin K", "Naloxone", "Atropine"],
+    "correct": 1,
+    "explanation": "Vitamin K reverses the effect of warfarin."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of head control occurs at:",
+    "options": ["3-4 months", "6 months", "9 months", "12 months"],
+    "correct": 0,
+    "explanation": "Steady head control is achieved by 3-4 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main focus of 'Safe Motherhood Initiative' is:",
+    "options": ["Reduce maternal mortality", "Only child health", "Family planning", "Nutrition"],
+    "correct": 0,
+    "explanation": "It aims to improve maternal health outcomes."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal creatinine clearance is approximately:",
+    "options": ["80-120 ml/min", "50-60 ml/min", "20-30 ml/min", "150-200 ml/min"],
+    "correct": 0,
+    "explanation": "Normal creatinine clearance is 80-120 ml/min."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of informed consent is:",
+    "options": ["Respect patient autonomy", "Legal formality only", "Reduce hospital liability", "Increase workload"],
+    "correct": 0,
+    "explanation": "It protects the patient's right to make decisions."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Learned Helplessness' is linked to:",
+    "options": ["Depression", "Anxiety disorder", "Schizophrenia", "Bipolar disorder"],
+    "correct": 0,
+    "explanation": "Learned helplessness is associated with depression."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of Hepatitis A is:",
+    "options": ["Fecal-oral route", "Blood", "Sexual contact", "Droplet"],
+    "correct": 0,
+    "explanation": "Hepatitis A spreads through contaminated food and water."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a bee sting, the first step is:",
+    "options": ["Remove stinger if present", "Apply heat", "Rub the area", "Apply butter"],
+    "correct": 0,
+    "explanation": "Remove the stinger to stop further venom release."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal pulse oximetry (SpO2) level is:",
+    "options": ["95-100%", "85-90%", "70-80%", "100-110%"],
+    "correct": 0,
+    "explanation": "Normal oxygen saturation is 95% or above."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with left-sided heart failure may have:",
+    "options": ["Pulmonary edema", "Peripheral edema", "Ascites", "Jugular vein distension"],
+    "correct": 0,
+    "explanation": "Left-sided failure leads to backup in the lungs."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal CSF glucose level is:",
+    "options": ["40-70 mg/dL", "100-120 mg/dL", "10-20 mg/dL", "80-100 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal CSF glucose is about 40-70 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to confirm NG tube placement is:",
+    "options": ["X-ray confirmation", "Auscultation only", "pH testing only", "Patient report"],
+    "correct": 0,
+    "explanation": "X-ray is the gold standard for confirmation."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Defense Mechanism' was introduced by:",
+    "options": ["Sigmund Freud", "Erik Erikson", "Jean Piaget", "Abraham Maslow"],
+    "correct": 0,
+    "explanation": "Freud described various ego defense mechanisms."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes syphilis is:",
+    "options": ["Treponema pallidum", "Neisseria gonorrhoeae", "Chlamydia trachomatis", "HIV"],
+    "correct": 0,
+    "explanation": "Treponema pallidum is a spirochete causing syphilis."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug that can cause ototoxicity is:",
+    "options": ["Gentamicin", "Paracetamol", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Aminoglycosides like gentamicin can damage hearing."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'pincer grasp' occurs at:",
+    "options": ["9-10 months", "6 months", "12 months", "15 months"],
+    "correct": 0,
+    "explanation": "Pincer grasp develops around 9-10 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Expanded Program on Immunization' (EPI) aims to:",
+    "options": ["Vaccinate children against preventable diseases", "Only maternal health", "Adult immunization", "Cancer screening"],
+    "correct": 0,
+    "explanation": "EPI targets vaccine-preventable childhood diseases."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum phosphorus level is:",
+    "options": ["2.5-4.5 mg/dL", "5.5-6.5 mg/dL", "1.0-2.0 mg/dL", "6.5-7.5 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal phosphorus is 2.5-4.5 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to give oral medication to an infant is:",
+    "options": ["Using a dropper on the side of the mouth", "Direct on tongue", "Mix with milk", "Force open mouth"],
+    "correct": 0,
+    "explanation": "Side of the mouth prevents choking."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with COPD is at risk of:",
+    "options": ["Respiratory acidosis", "Metabolic alkalosis", "Respiratory alkalosis", "Metabolic acidosis"],
+    "correct": 0,
+    "explanation": "CO2 retention leads to respiratory acidosis."
+  },
+  {
+    "topic": "First Aid",
+    "question": "The first aid for foreign body in ear is:",
+    "options": ["Irrigate with warm water", "Do not attempt removal, seek medical help", "Use cotton bud", "Apply oil"],
+    "correct": 1,
+    "explanation": "Do not attempt removal yourself to avoid damage."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal hematocrit for adult female is:",
+    "options": ["36-46%", "40-54%", "30-35%", "50-60%"],
+    "correct": 0,
+    "explanation": "Normal hematocrit for females is 36-46%."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum magnesium level is:",
+    "options": ["1.5-2.5 mEq/L", "3.0-4.0 mEq/L", "0.5-1.0 mEq/L", "4.5-5.5 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal magnesium is 1.5-2.5 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of back care is to:",
+    "options": ["Prevent pressure ulcer and promote comfort", "Only clean skin", "Apply lotion only", "Check temperature"],
+    "correct": 0,
+    "explanation": "Back care prevents bed sores and improves circulation."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Psychosocial Development' is associated with:",
+    "options": ["Erik Erikson", "Sigmund Freud", "Jean Piaget", "Abraham Maslow"],
+    "correct": 0,
+    "explanation": "Erikson proposed 8 stages of psychosocial development."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of malaria is:",
+    "options": ["Plasmodium", "Bacteria", "Virus", "Fungus"],
+    "correct": 0,
+    "explanation": "Plasmodium parasite causes malaria."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for worm infestation is:",
+    "options": ["Albendazole or Mebendazole", "Penicillin", "Insulin", "Paracetamol"],
+    "correct": 0,
+    "explanation": "Anthelmintics are used for intestinal parasites."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'object permanence' is in:",
+    "options": ["Sensorimotor stage", "Preoperational stage", "Concrete operational stage", "Formal operational stage"],
+    "correct": 0,
+    "explanation": "Object permanence develops in Piaget's sensorimotor stage."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'GOBI' strategy includes:",
+    "options": ["Growth monitoring, Oral rehydration, Breastfeeding, Immunization", "Only immunization", "Only nutrition", "Only family planning"],
+    "correct": 0,
+    "explanation": "GOBI is a child survival strategy."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum creatinine level is:",
+    "options": ["0.6-1.2 mg/dL", "2.0-3.0 mg/dL", "0.1-0.5 mg/dL", "3.0-4.0 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal creatinine is 0.6-1.2 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to measure blood pressure is:",
+    "options": ["Arm supported at heart level", "Cuff too loose", "Patient standing only", "Cuff on thigh"],
+    "correct": 0,
+    "explanation": "Proper positioning ensures accurate reading."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with pleural effusion will have:",
+    "options": ["Decreased breath sounds", "Loud breath sounds", "Normal chest X-ray", "No dyspnea"],
+    "correct": 0,
+    "explanation": "Fluid in pleural space causes decreased breath sounds."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a conscious patient with chest pain, the first step is:",
+    "options": ["Give aspirin if available", "Make patient lie down", "Give water", "Apply ice"],
+    "correct": 0,
+    "explanation": "Aspirin is given in suspected cardiac chest pain."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal pulse pressure is:",
+    "options": ["30-40 mmHg", "10-20 mmHg", "50-60 mmHg", "70-80 mmHg"],
+    "correct": 0,
+    "explanation": "Normal pulse pressure is approximately 40 mmHg."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum bilirubin level is:",
+    "options": ["0.3-1.0 mg/dL", "2.0-3.0 mg/dL", "4.0-5.0 mg/dL", "0.1-0.2 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal total bilirubin is 0.3-1.0 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent CAUTI is:",
+    "options": ["Early removal of catheter", "Keep catheter longer", "Daily antibiotic", "Change catheter daily"],
+    "correct": 0,
+    "explanation": "Unnecessary catheters increase infection risk."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Sublimation' means:",
+    "options": ["Channeling impulses into socially acceptable activities", "Denial", "Projection", "Regression"],
+    "correct": 0,
+    "explanation": "Sublimation is a mature defense mechanism."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes gas gangrene is:",
+    "options": ["Clostridium perfringens", "Staphylococcus", "Streptococcus", "E. coli"],
+    "correct": 0,
+    "explanation": "Clostridium perfringens causes gas gangrene."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug that can cause gingival hyperplasia is:",
+    "options": ["Phenytoin", "Paracetamol", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Phenytoin is known for causing gum overgrowth."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'walking with support' occurs at:",
+    "options": ["9-10 months", "6 months", "12 months", "15 months"],
+    "correct": 0,
+    "explanation": "Most infants walk with support around 9-10 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The main focus of 'ICDS' is:",
+    "options": ["Child development and nutrition", "Adult health", "Family planning", "Water supply"],
+    "correct": 0,
+    "explanation": "ICDS provides integrated services for children under 6."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum sodium level is:",
+    "options": ["135-145 mEq/L", "150-160 mEq/L", "120-130 mEq/L", "160-170 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal serum sodium range is 135-145 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to administer eye drops is:",
+    "options": ["Drop into lower conjunctival sac", "Direct on cornea", "Close eye tightly", "Patient looking up only"],
+    "correct": 0,
+    "explanation": "Lower sac prevents medication from flowing out."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Attachment Theory' is associated with:",
+    "options": ["John Bowlby", "Sigmund Freud", "Jean Piaget", "Abraham Maslow"],
+    "correct": 0,
+    "explanation": "John Bowlby developed attachment theory."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The causative agent of leprosy is:",
+    "options": ["Mycobacterium leprae", "Mycobacterium tuberculosis", "Streptococcus", "Virus"],
+    "correct": 0,
+    "explanation": "Mycobacterium leprae causes leprosy."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a conscious choking patient, the maneuver is:",
+    "options": ["Heimlich maneuver", "Back blows only", "CPR", "Abdominal thrust only"],
+    "correct": 0,
+    "explanation": "Abdominal thrusts are used for conscious choking."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal platelet count is:",
+    "options": ["150,000-400,000/mm³", "50,000-100,000/mm³", "500,000/mm³", "10,000/mm³"],
+    "correct": 0,
+    "explanation": "Normal range is 150,000 to 400,000 per mm³."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to prevent pressure ulcer is:",
+    "options": ["Frequent repositioning every 2 hours", "Keeping patient in one position", "Applying powder only", "Giving more food"],
+    "correct": 0,
+    "explanation": "Regular turning reduces pressure on bony prominences."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with pleural effusion will have:",
+    "options": ["Decreased breath sounds", "Loud breath sounds", "Normal chest X-ray", "No dyspnea"],
+    "correct": 0,
+    "explanation": "Fluid in pleural space causes decreased breath sounds."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug that can cause ototoxicity is:",
+    "options": ["Gentamicin", "Paracetamol", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Aminoglycosides like gentamicin can damage hearing."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'pincer grasp' occurs at:",
+    "options": ["9-10 months", "6 months", "12 months", "15 months"],
+    "correct": 0,
+    "explanation": "Pincer grasp develops around 9-10 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'ICDS' program focuses on:",
+    "options": ["Integrated Child Development Services", "Adult education", "Family planning", "Water supply"],
+    "correct": 0,
+    "explanation": "ICDS provides nutrition, health, and education to children."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum magnesium level is:",
+    "options": ["1.5-2.5 mEq/L", "3.0-4.0 mEq/L", "0.5-1.0 mEq/L", "4.5-5.5 mEq/L"],
+    "correct": 0,
+    "explanation": "Normal magnesium is 1.5-2.5 mEq/L."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The purpose of back massage is to:",
+    "options": ["Promote circulation and comfort", "Only clean skin", "Apply lotion only", "Check temperature"],
+    "correct": 0,
+    "explanation": "Back massage improves circulation and reduces pressure."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Cognitive Dissonance' is related to:",
+    "options": ["Leon Festinger", "Freud", "Skinner", "Piaget"],
+    "correct": 0,
+    "explanation": "Leon Festinger proposed cognitive dissonance theory."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of Hepatitis B is:",
+    "options": ["Blood and body fluids", "Fecal-oral", "Airborne", "Mosquito"],
+    "correct": 0,
+    "explanation": "Hepatitis B is blood-borne."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For frostbite, do not:",
+    "options": ["Rub the area with snow", "Gradually rewarm", "Protect from further cold", "Give warm fluids"],
+    "correct": 0,
+    "explanation": "Rubbing can cause further tissue damage."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal respiratory rate for adults is:",
+    "options": ["12-20 breaths/min", "8-12 breaths/min", "25-30 breaths/min", "5-10 breaths/min"],
+    "correct": 0,
+    "explanation": "Normal adult respiratory rate is 12-20 per minute."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with left-sided heart failure may have:",
+    "options": ["Pulmonary edema", "Peripheral edema", "Ascites", "Jugular vein distension"],
+    "correct": 0,
+    "explanation": "Left-sided failure leads to backup in the lungs."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal CSF glucose level is:",
+    "options": ["40-70 mg/dL", "100-120 mg/dL", "10-20 mg/dL", "80-100 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal CSF glucose is about 40-70 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The best way to confirm NG tube placement is:",
+    "options": ["X-ray confirmation", "Auscultation only", "pH testing only", "Patient report"],
+    "correct": 0,
+    "explanation": "X-ray is the gold standard for confirmation."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Unconscious Mind' is associated with:",
+    "options": ["Freud", "Skinner", "Piaget", "Maslow"],
+    "correct": 0,
+    "explanation": "Freud emphasized the role of the unconscious."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes gas gangrene is:",
+    "options": ["Clostridium perfringens", "Staphylococcus", "Streptococcus", "E. coli"],
+    "correct": 0,
+    "explanation": "Clostridium perfringens causes gas gangrene."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug that can cause gingival hyperplasia is:",
+    "options": ["Phenytoin", "Paracetamol", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Phenytoin is known for causing gum overgrowth."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'walking with support' occurs at:",
+    "options": ["9-10 months", "6 months", "12 months", "15 months"],
+    "correct": 0,
+    "explanation": "Most infants walk with support around 9-10 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'National Rural Health Mission' focuses on:",
+    "options": ["Improving rural healthcare", "Urban health only", "Only education", "Only family planning"],
+    "correct": 0,
+    "explanation": "NRHM aims to strengthen rural health infrastructure."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum phosphorus level is:",
+    "options": ["2.5-4.5 mg/dL", "5.5-6.5 mg/dL", "1.0-2.0 mg/dL", "6.5-7.5 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal phosphorus is 2.5-4.5 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to give rectal suppository is:",
+    "options": ["Insert with pointed end first", "Insert with blunt end first", "No need to lubricate", "Patient in supine position"],
+    "correct": 0,
+    "explanation": "Pointed end is inserted first for easy placement."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with cirrhosis may develop:",
+    "options": ["Ascites", "Hypoglycemia", "Hypertension only", "Weight loss always"],
+    "correct": 0,
+    "explanation": "Portal hypertension leads to ascites."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For a bee sting, the first step is:",
+    "options": ["Remove stinger if present", "Apply heat", "Rub the area", "Apply butter"],
+    "correct": 0,
+    "explanation": "Remove the stinger to stop further venom release."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "Normal fasting blood sugar level is:",
+    "options": ["70-110 mg/dL", "140-200 mg/dL", "50-60 mg/dL", "250 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal fasting blood glucose is 70-110 mg/dL."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum bilirubin level is:",
+    "options": ["0.3-1.0 mg/dL", "2.0-3.0 mg/dL", "4.0-5.0 mg/dL", "0.1-0.2 mg/dL"],
+    "correct": 0,
+    "explanation": "Normal total bilirubin is 0.3-1.0 mg/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to collect urine specimen for culture is:",
+    "options": ["Midstream clean catch", "First morning urine", "Random sample", "Catheter sample only"],
+    "correct": 0,
+    "explanation": "Midstream clean catch reduces contamination."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Psychosexual Development' is associated with:",
+    "options": ["Freud", "Erikson", "Piaget", "Maslow"],
+    "correct": 0,
+    "explanation": "Freud proposed psychosexual stages."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The mode of transmission of tetanus is:",
+    "options": ["Wound contamination with spores", "Droplet", "Food", "Sexual contact"],
+    "correct": 0,
+    "explanation": "Tetanus spores enter through contaminated wounds."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for status epilepticus is:",
+    "options": ["Diazepam or Lorazepam", "Paracetamol", "Insulin", "Aspirin"],
+    "correct": 0,
+    "explanation": "Benzodiazepines are first-line treatment."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The milestone of sitting without support is at:",
+    "options": ["4 months", "6-8 months", "12 months", "2 months"],
+    "correct": 1,
+    "explanation": "Most infants sit without support by 6-8 months."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'Baby Friendly Hospital Initiative' promotes:",
+    "options": ["Breastfeeding", "Formula feeding", "Early weaning", "Bottle feeding"],
+    "correct": 0,
+    "explanation": "BFHI supports exclusive breastfeeding."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal serum albumin level is:",
+    "options": ["3.5-5.0 g/dL", "1-2 g/dL", "6-7 g/dL", "0.5-1 g/dL"],
+    "correct": 0,
+    "explanation": "Normal albumin is 3.5-5.0 g/dL."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to measure blood pressure is:",
+    "options": ["Arm supported at heart level", "Cuff too loose", "Patient standing only", "Cuff on thigh"],
+    "correct": 0,
+    "explanation": "Proper positioning ensures accurate reading."
+  },
+  {
+    "topic": "Medical-Surgical Nursing",
+    "question": "A patient with ascites will show:",
+    "options": ["Distended abdomen", "Sunken eyes", "Weight loss", "Dry skin"],
+    "correct": 0,
+    "explanation": "Fluid accumulation causes abdominal distension."
+  },
+  {
+    "topic": "First Aid",
+    "question": "For bleeding wound, apply:",
+    "options": ["Direct pressure", "Tight tourniquet immediately", "Ice only", "Hot water"],
+    "correct": 0,
+    "explanation": "Direct pressure helps control bleeding."
+  },
+  {
+    "topic": "Vital Signs",
+    "question": "The normal hematocrit for adult male is:",
+    "options": ["40-54%", "30-35%", "55-60%", "20-25%"],
+    "correct": 0,
+    "explanation": "Normal hematocrit for males is 40-54%."
+  },
+  {
+    "topic": "Anatomy & Physiology",
+    "question": "The normal blood pH is:",
+    "options": ["7.35-7.45", "6.8-7.0", "7.8-8.0", "4.5-5.5"],
+    "correct": 0,
+    "explanation": "Blood pH is slightly alkaline (7.35-7.45)."
+  },
+  {
+    "topic": "Fundamentals of Nursing",
+    "question": "The correct way to dispose biomedical waste is:",
+    "options": ["Segregate as per color code", "Mix with general waste", "Burn in open", "Throw in river"],
+    "correct": 0,
+    "explanation": "Biomedical waste must be segregated according to color-coded bins."
+  },
+  {
+    "topic": "Behavioral Science",
+    "question": "The term 'Defense Mechanism' was introduced by:",
+    "options": ["Sigmund Freud", "Erik Erikson", "Jean Piaget", "Abraham Maslow"],
+    "correct": 0,
+    "explanation": "Freud described various ego defense mechanisms."
+  },
+  {
+    "topic": "Microbiology",
+    "question": "The organism that causes plague is:",
+    "options": ["Yersinia pestis", "Salmonella", "E. coli", "Virus"],
+    "correct": 0,
+    "explanation": "Yersinia pestis causes bubonic plague."
+  },
+  {
+    "topic": "Pharmacology",
+    "question": "The drug used for hypertension is:",
+    "options": ["Antihypertensive", "Antibiotic", "Antipyretic", "Antacid"],
+    "correct": 0,
+    "explanation": "Antihypertensives lower blood pressure."
+  },
+  {
+    "topic": "Pediatric Nursing",
+    "question": "The development of 'parallel play' occurs at:",
+    "options": ["Toddler stage", "Infancy", "School age", "Adolescence"],
+    "correct": 0,
+    "explanation": "Parallel play is common in toddlers (2-3 years)."
+  },
+  {
+    "topic": "Community Health Nursing",
+    "question": "The 'GOBI' strategy includes:",
+    "options": ["Growth monitoring, Oral rehydration, Breastfeeding, Immunization", "Only immunization", "Only nutrition", "Only family planning"],
+    "correct": 0,
+    "explanation": "GOBI is a child survival strategy."
+  }
+];
+
+/* ================================================================
+   APPLICATION LOGIC — you shouldn't need to edit below this line
+   ================================================================ */
+
+let mode = "practice";
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let startTime = null;
+let timerInterval = null;
+
+document.getElementById("metaCount").textContent = QUESTIONS.length;
+
+function selectMode(m){
+  mode = m;
+  document.querySelectorAll(".mode-card").forEach(c => {
+    c.classList.toggle("active", c.dataset.mode === m);
+  });
+}
+
+function startExam(){
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  startTime = Date.now();
+  timerInterval = setInterval(updateTimer, 1000);
+  buildDots();
+  renderQuestion();
+}
+
+function updateTimer(){
+  const secs = Math.floor((Date.now() - startTime) / 1000);
+  const m = String(Math.floor(secs / 60)).padStart(2, "0");
+  const s = String(secs % 60).padStart(2, "0");
+  document.getElementById("headerTimer").textContent = `${m}:${s}`;
+}
+
+function updateHeaderScore(){
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById("headerScore").textContent = `${answered}/${QUESTIONS.length}`;
+  const pct = answered / QUESTIONS.length;
+  const el = document.getElementById("vitalsFill");
+  const len = el.getTotalLength();
+  el.style.strokeDasharray = len;
+  el.style.strokeDashoffset = len * (1 - pct);
+}
+
+function buildDots(){
+  const wrap = document.getElementById("dots");
+  wrap.innerHTML = "";
+  QUESTIONS.forEach((_, i) => {
+    const d = document.createElement("button");
+    d.className = "dot";
+    d.setAttribute("aria-label", "Go to question " + (i + 1));
+    d.onclick = () => { current = i; renderQuestion(); };
+    wrap.appendChild(d);
+  });
+  refreshDots();
+}
+
+function refreshDots(){
+  document.querySelectorAll(".dot").forEach((d, i) => {
+    d.classList.toggle("answered", answers[i] !== null);
+    d.classList.toggle("current", i === current);
+  });
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  document.getElementById("qCount").textContent = `Question ${current + 1} / ${QUESTIONS.length}`;
+  document.getElementById("qTopic").textContent = q.topic || "General";
+  document.getElementById("qText").textContent = q.question;
+
+  const optWrap = document.getElementById("qOptions");
+  optWrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  const chosen = answers[current];
+  const showFeedback = mode === "practice" && chosen !== null;
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.disabled = (mode === "practice" && chosen !== null);
+
+    if (chosen === i) btn.classList.add("selected");
+    if (showFeedback){
+      if (i === q.correct) btn.classList.add("correct");
+      else if (i === chosen) btn.classList.add("incorrect");
+    }
+
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    optWrap.appendChild(btn);
+  });
+
+  const explain = document.getElementById("qExplain");
+  if (showFeedback && q.explanation){
+    explain.textContent = q.explanation;
+    explain.classList.add("show");
+  } else {
+    explain.textContent = "";
+    explain.classList.remove("show");
+  }
+
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").textContent = current === QUESTIONS.length - 1 ? "Finish exam" : "Next →";
+
+  refreshDots();
+  updateHeaderScore();
+}
+
+function selectAnswer(i){
+  if (mode === "practice" && answers[current] !== null) return;
+  answers[current] = i;
+  renderQuestion();
+}
+
+function goNext(){
+  if (current === QUESTIONS.length - 1){
+    finishExam();
+  } else {
+    current++;
+    renderQuestion();
+  }
+}
+
+function goPrev(){
+  if (current > 0){
+    current--;
+    renderQuestion();
+  }
+}
+
+function finishExam(){
+  const unanswered = answers.filter(a => a === null).length;
+  if (unanswered > 0){
+    const proceed = confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`);
+    if (!proceed) return;
+  }
+  clearInterval(timerInterval);
+  showResults();
+}
+
+function showResults(){
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultsScreen").classList.remove("hidden");
+
+  let correctCount = 0;
+  const reviewWrap = document.getElementById("reviewList");
+  reviewWrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E", "F"];
+
+  QUESTIONS.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.correct;
+    if (isCorrect) correctCount++;
+
+    const item = document.createElement("div");
+    item.className = "review-item " + (isCorrect ? "correct" : "incorrect");
+
+    let yourAnswerHTML;
+    if (userAns === null){
+      yourAnswerHTML = `<div class="ra your wrong">Your answer: not answered</div>`;
+    } else if (isCorrect){
+      yourAnswerHTML = `<div class="ra correct-answer">Your answer: ${letters[userAns]}. ${q.options[userAns]} ✓</div>`;
+    } else {
+      yourAnswerHTML = `<div class="ra your wrong">Your answer: ${letters[userAns]}. ${q.options[userAns]}</div>
+                         <div class="ra correct-answer">Correct answer: ${letters[q.correct]}. ${q.options[q.correct]}</div>`;
+    }
+
+    item.innerHTML = `
+      <div class="rq">${i + 1}. ${q.question}</div>
+      ${yourAnswerHTML}
+      ${q.explanation ? `<div class="rex">${q.explanation}</div>` : ""}
+    `;
+    reviewWrap.appendChild(item);
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correctCount / total) * 100);
+
+  document.getElementById("scorePct").textContent = pct + "%";
+  document.getElementById("scoreFrac").textContent = `${correctCount} / ${total} correct`;
+
+  const circumference = 415;
+  const offset = circumference * (1 - pct / 100);
+  document.getElementById("scoreArc").style.strokeDashoffset = offset;
+
+  const verdict = document.getElementById("verdict");
+  if (pct >= 75){
+    verdict.textContent = "Pass";
+    verdict.className = "verdict pass";
+    document.getElementById("scoreArc").setAttribute("stroke", "#2A6F77");
+  } else {
+    verdict.textContent = "Below passing (75%)";
+    verdict.className = "verdict fail";
+    document.getElementById("scoreArc").setAttribute("stroke", "#C85A40");
+  }
+}
+
+function restartExam(){
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById("resultsScreen").classList.add("hidden");
+  document.getElementById("setupScreen").classList.remove("hidden");
+  document.getElementById("headerTimer").textContent = "00:00";
+  document.getElementById("headerScore").textContent = `0/${QUESTIONS.length}`;
+  const el = document.getElementById("vitalsFill");
+  el.style.strokeDashoffset = el.getTotalLength();
+}
+
+// initialize vitals line length
+window.addEventListener("load", () => {
+  const el = document.getElementById("vitalsFill");
+  const len = el.getTotalLength();
+  el.style.strokeDasharray = len;
+  el.style.strokeDashoffset = len;
+});
+
+</script>
+</body>
+</html>
